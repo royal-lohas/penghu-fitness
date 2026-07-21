@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澎湖肌力動起來！健康增肌多元運動班｜線上報名</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1F7A70;
+    --teal-dark: #155B54;
+    --teal-light: #E3F1EE;
+    --yellow: #FFD84D;
+    --red: #E8474B;
+    --orange: #F05A28;
+    --orange-light: #FFF1EA;
+    --cream: #FBF4E8;
+    --ink: #2E3A38;
+    --gray: #7A8886;
+    --white: #FFFFFF;
+    --radius: 18px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 60px; }
+
+  /* ===== 頂部黃色斜帶 ===== */
+  .top-banner {
+    background: var(--yellow);
+    padding: 14px 16px 18px;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+  }
+  .top-banner span {
+    color: var(--red);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+
+  /* ===== 主視覺 ===== */
+  .hero { text-align: center; padding: 26px 8px 10px; }
+  .hero h1 {
+    color: var(--teal);
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1.25;
+    letter-spacing: 6px;
+    text-shadow: 3px 3px 0 rgba(255, 216, 77, .55);
+  }
+  .hero h1 .spark { font-size: 40px; text-shadow: none; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 3px;
+    padding: 8px 26px;
+    border-radius: 10px;
+    margin: 18px 0 14px;
+    box-shadow: 4px 4px 0 rgba(255, 216, 77, .8);
+  }
+  .hero-times { font-size: 24px; font-weight: 900; color: var(--ink); }
+  .hero-times div { margin: 2px 0; }
+  .trial-price {
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .trial-price b { color: var(--red); font-size: 28px; }
+
+  /* ===== 價目卡 ===== */
+  .price-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 26px 0 10px;
+  }
+  @media (max-width: 600px) { .price-cards { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .08);
+  }
+  .price-card .card-head {
+    padding: 12px 18px;
+    color: var(--white);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+  .price-card.general .card-head { background: var(--teal); }
+  .price-card.member .card-head { background: var(--orange); }
+  .price-card ul { list-style: none; padding: 8px 18px 16px; }
+  .price-card li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #E3DCCB;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .price-card li:last-child { border-bottom: none; }
+  .price-card .p { white-space: nowrap; text-align: right; }
+  .price-card.general .p { color: var(--teal); font-size: 24px; font-weight: 900; }
+  .price-card.member .p { color: var(--orange); font-size: 24px; font-weight: 900; }
+  .price-card .orig {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray);
+    text-decoration: line-through;
+  }
+
+  .cta-row { text-align: center; margin: 20px 0 6px; }
+  .btn-cta {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 4px;
+    padding: 16px 48px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 0 #B93538;
+  }
+  .btn-cta:active { transform: translateY(3px); box-shadow: 0 3px 0 #B93538; }
+
+  /* ===== 報名區 ===== */
+  .section-title {
+    text-align: center;
+    color: var(--teal);
+    font-weight: 900;
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin: 44px 0 6px;
+  }
+  .status-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 18px;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 4px 18px;
+    border-radius: 999px;
+    background: #E7F6E9;
+    color: #237A3C;
+  }
+  .status-badge.closed { background: #FBE4E4; color: #B93538; }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .08);
+  }
+
+  .field { margin-bottom: 22px; }
+  .field > label.f-label {
+    display: block;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+  .field .req { color: var(--red); }
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 20px;
+    padding: 12px 14px;
+    border: 2px solid #D8E4E1;
+    border-radius: 12px;
+    background: #FCFEFD;
+    color: var(--ink);
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--teal); }
+  textarea { min-height: 90px; resize: vertical; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    position: relative;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span {
+    display: block;
+    padding: 12px 16px;
+    border: 2px solid #D8E4E1;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    background: #FCFEFD;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pill input:checked + span {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--white);
+  }
+  .pill.orange input:checked + span {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+
+  .plan-list { display: flex; flex-direction: column; gap: 10px; }
+  .plan-item { position: relative; }
+  .plan-item input { position: absolute; opacity: 0; pointer-events: none; }
+  .plan-item .plan-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 2px solid #D8E4E1;
+    border-radius: 12px;
+    background: #FCFEFD;
+    cursor: pointer;
+    user-select: none;
+  }
+  .plan-item input:checked + .plan-box {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    box-shadow: 0 0 0 2px var(--teal) inset;
+  }
+  .plan-name { font-weight: 900; font-size: 20px; }
+  .plan-orig { font-size: 14px; color: var(--gray); text-decoration: line-through; font-weight: 400; display: block; }
+  .plan-price { font-weight: 900; font-size: 24px; color: var(--red); white-space: nowrap; }
+
+  /* 依身分別切換的價格提示標題 */
+  .plan-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+  }
+  .plan-hint.member { background: var(--orange-light); color: var(--orange); }
+  @keyframes priceflash {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+  .plan-price.flash { animation: priceflash .5s ease; display: inline-block; }
+
+  .amount-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--teal-light);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--teal-dark);
+  }
+  .amount-bar b { color: var(--red); font-size: 30px; }
+
+  .btn-submit {
+    width: 100%;
+    border: none;
+    background: var(--red);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 6px;
+    padding: 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #B93538;
+  }
+  .btn-submit:disabled { background: #C9C2B4; box-shadow: none; cursor: not-allowed; }
+  .btn-submit:not(:disabled):active { transform: translateY(3px); box-shadow: 0 3px 0 #B93538; }
+  .form-msg { margin-top: 14px; text-align: center; font-weight: 700; color: var(--red); min-height: 1.5em; }
+
+  /* ===== 報名成功 ===== */
+  #success-view { display: none; }
+  .success-head { text-align: center; margin-bottom: 18px; }
+  .success-head .big { font-size: 54px; }
+  .success-head h2 { color: var(--teal); font-size: 30px; font-weight: 900; letter-spacing: 3px; }
+  .recap { background: var(--teal-light); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .recap div { display: flex; justify-content: space-between; padding: 6px 0; font-size: 19px; border-bottom: 1px dashed #C6DED9; }
+  .recap div:last-child { border-bottom: none; }
+  .recap .k { color: var(--teal-dark); font-weight: 700; white-space: nowrap; }
+  .recap .v { font-weight: 900; text-align: right; }
+  .pay-card {
+    background: var(--orange-light);
+    border: 2px solid var(--orange);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .pay-card h3 { color: var(--orange); font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+  .pay-card p { font-size: 19px; font-weight: 700; margin: 4px 0; }
+  .pay-card .warn { font-size: 17px; color: var(--red); font-weight: 700; margin-top: 10px; }
+  .line-card { text-align: center; padding: 10px 0 4px; }
+  .line-card img { width: 150px; height: 150px; border-radius: 10px; border: 1px solid #E3DCCB; }
+  .line-card p { font-weight: 700; margin: 8px 0; }
+  .btn-line {
+    display: inline-block;
+    background: #06C755;
+    color: var(--white);
+    font-weight: 900;
+    font-size: 20px;
+    padding: 10px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .btn-again {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* ===== 截止卡片 ===== */
+  #closed-view { display: none; text-align: center; }
+  #closed-view .big { font-size: 50px; }
+  #closed-view h2 { color: var(--red); font-size: 28px; font-weight: 900; margin: 8px 0 14px; }
+  #closed-notice { white-space: pre-line; font-size: 19px; font-weight: 500; text-align: left; background: #FDF0F0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+
+  /* ===== 頁尾 ===== */
+  footer { text-align: center; margin-top: 44px; color: var(--gray); font-size: 16px; }
+  footer .org { font-weight: 900; color: var(--teal); font-size: 18px; }
+
+  /* ===== 浮動 Q&A ===== */
+  #qa-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 3px solid var(--white);
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .3);
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 60;
+  }
+  #qa-panel {
+    display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 94px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(46, 58, 56, .3);
+    z-index: 60;
+  }
+  #qa-panel .qa-head {
+    position: sticky;
+    top: 0;
+    background: var(--teal);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 20px;
+    padding: 12px 16px;
+  }
+  .qa-item { border-bottom: 1px solid #EEE8DA; }
+  .qa-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 12px 16px;
+    list-style: none;
+  }
+  .qa-item summary::before { content: "❓ "; }
+  .qa-item p { padding: 0 16px 14px; font-size: 17px; color: #4A5654; }
+</style>
+</head>
+<body>
+
+<div class="top-banner"><span>一起運動・一起變健康！</span></div>
+
+<div class="wrap">
+
+  <!-- 主視覺 -->
+  <div class="hero">
+    <h1>澎湖肌力<br>動起來！<span class="spark">💪✨</span></h1>
+    <div class="hero-badge">健康增肌多元運動班</div>
+    <div class="hero-times">
+      <div>每週三晚上 19:30－21:00</div>
+      <div>每週日下午 14:30－16:00</div>
+    </div>
+    <div class="trial-price">單堂課程體驗價 <b>$250</b></div>
+  </div>
+
+  <!-- 價目卡 -->
+  <div class="price-cards">
+    <div class="price-card general">
+      <div class="card-head">一般學員</div>
+      <ul>
+        <li><span>24堂完整班<span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
+        <li><span>12堂精選班<span class="orig">原價 $3,000</span></span><span class="p">2,000元</span></li>
+        <li><span>6堂體驗班<span class="orig">原價 $1,500</span></span><span class="p">1,100元</span></li>
+        <li><span>澎澄運動班（5堂+1）<span class="orig">單堂原價 $380</span></span><span class="p">1,500元</span></li>
+      </ul>
+    </div>
+    <div class="price-card member">
+      <div class="card-head">👑 協會會員</div>
+      <ul>
+        <li><span>24堂完整班</span><span class="p">3,400元</span></li>
+        <li><span>12堂精選班</span><span class="p">1,900元</span></li>
+        <li><span>6堂體驗班</span><span class="p">1,050元</span></li>
+        <li><span>澎澄運動班（5堂+1）</span><span class="p">1,400元</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-row"><a class="btn-cta" href="#signup">立即報名</a></div>
+
+  <!-- 報名表單 -->
+  <div id="signup">
+    <h2 class="section-title">線上報名</h2>
+    <span class="status-badge" id="status-badge">🟢 開放報名中</span>
+
+    <div class="card" id="form-view">
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label class="f-label">姓名 <span class="req">＊</span></label>
+          <input type="text" id="f-name" autocomplete="name" placeholder="請輸入您的姓名">
+        </div>
+
+        <div class="field">
+          <label class="f-label">聯絡電話 <span class="req">＊</span></label>
+          <input type="tel" id="f-phone" autocomplete="tel" placeholder="例：0912345678">
+        </div>
+
+        <div class="field">
+          <label class="f-label">身分別 <span class="req">＊</span></label>
+          <div class="pills" id="identity-pills">
+            <label class="pill"><input type="radio" name="identity" value="一般學員" checked><span>一般學員</span></label>
+            <label class="pill orange"><input type="radio" name="identity" value="協會會員"><span>👑 協會會員</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="f-label">報名方案 <span class="req">＊</span></label>
+          <div class="plan-hint" id="plan-hint"></div>
+          <div class="plan-list" id="plan-list"></div>
+        </div>
+
+        <div class="field">
+          <label class="f-label">特殊狀況或備註<span style="font-weight:400; font-size:16px; color:var(--gray)">（選填）</span></label>
+          <textarea id="f-note" placeholder="例：膝蓋開過刀、有高血壓等，讓教練更了解您的狀況"></textarea>
+        </div>
+
+        <div class="amount-bar"><span>應繳金額</span><b id="amount-display">請先選擇方案</b></div>
+
+        <button type="submit" class="btn-submit" id="btn-submit">送出報名</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </div>
+
+    <!-- 報名成功 -->
+    <div class="card" id="success-view">
+      <div class="success-head">
+        <div class="big">🎉</div>
+        <h2>報名成功！</h2>
+        <p id="dup-note" style="display:none; color:var(--red); font-weight:700;">（提醒：您先前已用相同資料報名過，若是重複送出請告訴我們一聲喔！）</p>
+      </div>
+      <div class="recap" id="recap"></div>
+      <div class="pay-card">
+        <h3>💳 轉帳資訊</h3>
+        <p>郵局代號：700</p>
+        <p>戶名：澎湖縣皇家樂活健康運動協會 許怡節</p>
+        <p>帳號：0041029-0667795</p>
+        <p class="warn">⚠️ 請於報名後五天內完成轉帳，以保留名額，感謝您的配合！</p>
+      </div>
+      <div class="line-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Flin.ee%2FvPda2yX" alt="皇家樂活官方 LINE QR code">
+        <p>轉帳完成後，歡迎加入官方 LINE 告知我們</p>
+        <a class="btn-line" href="https://lin.ee/vPda2yX" target="_blank" rel="noopener">加入官方 LINE</a>
+      </div>
+      <button type="button" class="btn-again" id="btn-again">再報名一筆</button>
+    </div>
+
+    <!-- 報名截止 -->
+    <div class="card" id="closed-view">
+      <div class="big">🙏</div>
+      <h2>報名已截止</h2>
+      <div id="closed-notice">感謝大家熱情報名，本期課程報名已截止！
+如有新班或空位將另行公告，請留意皇家樂活官方 LINE。</div>
+      <div class="line-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Flin.ee%2FvPda2yX" alt="皇家樂活官方 LINE QR code">
+        <p></p>
+        <a class="btn-line" href="https://lin.ee/vPda2yX" target="_blank" rel="noopener">加入官方 LINE</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="org">澎湖縣皇家樂活健康運動協會</p>
+    <p>ROYAL LOHAS・一起運動，一起變健康！</p>
+  </footer>
+</div>
+
+<!-- 浮動 Q&A -->
+<button id="qa-fab" title="常見問題">❓</button>
+<div id="qa-panel">
+  <div class="qa-head">💬 常見問題 Q&amp;A</div>
+  <div id="qa-list"><p style="padding:14px 16px; color:var(--gray)">載入中…</p></div>
+</div>
+
+<script>
+// ====== 後端設定（部署 Apps Script 之後，把 /exec 網址貼進來）======
+var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-7XPFOJ4qM5g5foAeu547LabJQkXYIheIT80bVXCGLcu1akv4hzufKIgLcPrfBG16VA/exec";
+
+// 價目表（顯示用；實際入帳金額以後端為準）
+var PRICES = {
+  "24堂完整班":        { "一般學員": 3600, "協會會員": 3400, orig: "原價 $6,000" },
+  "12堂精選班":        { "一般學員": 2000, "協會會員": 1900, orig: "原價 $3,000" },
+  "6堂體驗班":         { "一般學員": 1100, "協會會員": 1050, orig: "原價 $1,500" },
+  "澎澄運動班（5堂+1）": { "一般學員": 1500, "協會會員": 1400, orig: "單堂原價 $380" },
+  "單堂課程體驗":      { "一般學員": 250,  "協會會員": 250,  orig: "" }
+};
+
+function $(id) { return document.getElementById(id); }
+
+function currentIdentity() {
+  var r = document.querySelector('input[name="identity"]:checked');
+  return r ? r.value : "一般學員";
+}
+function currentPlan() {
+  var r = document.querySelector('input[name="plan"]:checked');
+  return r ? r.value : "";
+}
+
+// 依身分別重繪方案清單（保留已選的方案）
+function renderPlans() {
+  var identity = currentIdentity();
+  var selected = currentPlan();
+  var html = "";
+  Object.keys(PRICES).forEach(function (plan) {
+    var p = PRICES[plan];
+    html += '<label class="plan-item">' +
+      '<input type="radio" name="plan" value="' + plan + '"' + (plan === selected ? " checked" : "") + '>' +
+      '<div class="plan-box"><span class="plan-name">' + plan +
+      (p.orig ? '<span class="plan-orig">' + p.orig + '</span>' : "") +
+      '</span><span class="plan-price">' + p[identity].toLocaleString() + '元</span></div></label>';
+  });
+  $("plan-list").innerHTML = html;
+  var inputs = document.querySelectorAll('input[name="plan"]');
+  for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener("change", updateAmount);
+
+  // 依身分別顯示提示標題，並讓價格跳一下（讓「浮起來／消掉」看得清楚）
+  var hint = $("plan-hint");
+  if (identity === "協會會員") {
+    hint.className = "plan-hint member";
+    hint.textContent = "👑 目前顯示【協會會員】優惠價";
+  } else {
+    hint.className = "plan-hint";
+    hint.textContent = "🏷️ 目前顯示【一般學員】價格";
+  }
+  var prices = document.querySelectorAll('.plan-price');
+  for (var j = 0; j < prices.length; j++) {
+    prices[j].classList.remove("flash");
+    void prices[j].offsetWidth; // 重新觸發動畫
+    prices[j].classList.add("flash");
+  }
+  updateAmount();
+}
+
+function updateAmount() {
+  var plan = currentPlan();
+  if (!plan) { $("amount-display").textContent = "請先選擇方案"; return; }
+  $("amount-display").textContent = "NT$ " + PRICES[plan][currentIdentity()].toLocaleString();
+}
+
+var identityInputs = document.querySelectorAll('input[name="identity"]');
+for (var i = 0; i < identityInputs.length; i++) identityInputs[i].addEventListener("change", renderPlans);
+renderPlans();
+
+// ====== JSONP 小工具 ======
+var jsonpCounter = 0;
+function jsonp(params, onSuccess, onError) {
+  if (!GOOGLE_SCRIPT_URL) { onError("後端尚未設定完成，請稍後再試"); return; }
+  var cbName = "cb_" + (++jsonpCounter) + "_" + new Date().getTime();
+  var timer = setTimeout(function () { cleanup(); onError("連線逾時，請再試一次"); }, 30000);
+  function cleanup() {
+    clearTimeout(timer);
+    delete window[cbName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+  }
+  window[cbName] = function (data) { cleanup(); onSuccess(data); };
+  var qs = "callback=" + cbName;
+  Object.keys(params).forEach(function (k) {
+    qs += "&" + k + "=" + encodeURIComponent(params[k]);
+  });
+  var script = document.createElement("script");
+  script.src = GOOGLE_SCRIPT_URL + "?" + qs;
+  script.onerror = function () { cleanup(); onError("連線失敗，請檢查網路後再試一次"); };
+  document.body.appendChild(script);
+}
+
+// ====== 讀取報名狀態 ======
+function applyStatus(activity) {
+  var open = String(activity.registrationStatus || "").trim() === "開放";
+  var badge = $("status-badge");
+  if (open) {
+    badge.textContent = "🟢 開放報名中";
+    badge.classList.remove("closed");
+    $("form-view").style.display = "";
+    $("closed-view").style.display = "none";
+  } else {
+    badge.textContent = "🔴 報名已截止";
+    badge.classList.add("closed");
+    $("form-view").style.display = "none";
+    $("success-view").style.display = "none";
+    $("closed-view").style.display = "block";
+    if (activity.closedNotice) $("closed-notice").textContent = activity.closedNotice;
+  }
+}
+
+if (GOOGLE_SCRIPT_URL) {
+  jsonp({ action: "status" }, function (data) {
+    if (data && data.status === "success" && data.activity) applyStatus(data.activity);
+  }, function () { /* 讀不到狀態就先照預設顯示 */ });
+}
+
+// ====== 送出報名 ======
+$("signup-form").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var msg = $("form-msg");
+  msg.textContent = "";
+
+  var name = $("f-name").value.trim();
+  var phone = $("f-phone").value.trim();
+  var plan = currentPlan();
+
+  if (!name) { msg.textContent = "請填寫姓名"; $("f-name").focus(); return; }
+  if (!phone || phone.replace(/\D/g, "").length < 8) { msg.textContent = "請填寫正確的聯絡電話"; $("f-phone").focus(); return; }
+  if (!plan) { msg.textContent = "請選擇報名方案"; return; }
+
+  var btn = $("btn-submit");
+  btn.disabled = true;
+  btn.textContent = "送出中…";
+
+  jsonp({
+    action: "submit",
+    name: name,
+    phone: phone,
+    identity: currentIdentity(),
+    plan: plan,
+    note: $("f-note").value.trim()
+  }, function (data) {
+    btn.disabled = false;
+    btn.textContent = "送出報名";
+    if (data.status === "success") {
+      showSuccess(name, phone, plan, data.price, data.duplicate);
+    } else if (data.status === "closed") {
+      applyStatus({ registrationStatus: "已截止" });
+    } else {
+      msg.textContent = data.message || "送出失敗，請再試一次";
+    }
+  }, function (errText) {
+    btn.disabled = false;
+    btn.textContent = "送出報名";
+    msg.textContent = errText;
+  });
+});
+
+function showSuccess(name, phone, plan, price, duplicate) {
+  var rows = [
+    ["姓名", name],
+    ["聯絡電話", phone],
+    ["身分別", currentIdentity()],
+    ["報名方案", plan],
+    ["應繳金額", "NT$ " + Number(price).toLocaleString()]
+  ];
+  var html = "";
+  rows.forEach(function (r) {
+    html += '<div><span class="k">' + r[0] + '</span><span class="v">' + r[1] + "</span></div>";
+  });
+  $("recap").innerHTML = html;
+  $("dup-note").style.display = duplicate ? "block" : "none";
+  $("form-view").style.display = "none";
+  $("success-view").style.display = "block";
+  $("success-view").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("btn-again").addEventListener("click", function () {
+  $("signup-form").reset();
+  renderPlans();
+  $("success-view").style.display = "none";
+  $("form-view").style.display = "";
+  $("form-view").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// ====== 浮動 Q&A ======
+var faqLoaded = false;
+$("qa-fab").addEventListener("click", function () {
+  var panel = $("qa-panel");
+  var opening = panel.style.display !== "block";
+  panel.style.display = opening ? "block" : "none";
+  if (opening && !faqLoaded) loadFaq();
+});
+
+var DEFAULT_FAQ = [
+  { q: "上課時間是什麼時候？", a: "每週三晚上 19:30–21:00、每週日下午 14:30–16:00，報名時可以選擇您方便的時段喔！" },
+  { q: "沒有運動經驗可以參加嗎？", a: "當然可以！課程由專業教練帶領，會依每個人的體能狀況調整強度，新手和長輩都能安心參加。" },
+  { q: "費用怎麼繳？", a: "報名成功後，畫面會顯示轉帳資訊（郵局代號、戶名、帳號），依指示轉帳即可，我們會另行確認收款。" },
+  { q: "可以先體驗一堂再決定嗎？", a: "可以！單堂課程體驗價只要 $250，歡迎先來體驗看看再報名完整課程。" }
+];
+
+function renderFaq(items) {
+  var html = "";
+  items.forEach(function (it) {
+    html += '<details class="qa-item"><summary>' + it.q + "</summary><p>" + it.a + "</p></details>";
+  });
+  $("qa-list").innerHTML = html || '<p style="padding:14px 16px;">目前沒有常見問題。</p>';
+}
+
+function loadFaq() {
+  if (!GOOGLE_SCRIPT_URL) { renderFaq(DEFAULT_FAQ); faqLoaded = true; return; }
+  jsonp({ action: "faq" }, function (data) {
+    faqLoaded = true;
+    renderFaq(data && data.items && data.items.length ? data.items : DEFAULT_FAQ);
+  }, function () { renderFaq(DEFAULT_FAQ); });
+}
+</script>
+</body>
+</html>
