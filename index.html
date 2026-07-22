@@ -486,6 +486,38 @@
     margin-bottom: 4px;
   }
   .block-sub { text-align: center; color: var(--gray); font-size: 17px; font-weight: 700; margin-bottom: 18px; }
+
+  /* ===== 可收合的大區塊（教練陣容 / 課程表）===== */
+  .block-collapse { margin-top: 40px; }
+  .block-collapse > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--teal);
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 3px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+  }
+  .block-collapse > summary::-webkit-details-marker { display: none; }
+  .block-collapse > summary .toggle-hint {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray);
+    letter-spacing: 0;
+  }
+  .block-collapse > summary::after { content: "▾"; font-size: 22px; color: var(--orange); }
+  .block-collapse[open] > summary::after { content: "▴"; }
+  .block-collapse[open] > summary { border-radius: 14px 14px 0 0; }
+  .block-collapse .collapse-body { padding-top: 16px; }
+
   .open-badge {
     display: block;
     width: fit-content;
@@ -688,9 +720,10 @@
     </p>
   </div>
 
-  <!-- 教練陣容 -->
-  <div class="block">
-    <h2 class="block-title">皇家教練陣容</h2>
+  <!-- 教練陣容（可收合） -->
+  <details class="block-collapse">
+    <summary>皇家教練陣容<span class="toggle-hint">（點我展開）</span></summary>
+    <div class="collapse-body">
     <p class="block-sub">專業證照師資 · 安心跟著練</p>
     <div class="coach-grid">
       <div class="coach-card">
@@ -752,11 +785,13 @@
         </ul>
       </div>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <!-- 課程表 -->
-  <div class="block">
-    <h2 class="block-title">課程表</h2>
+  <!-- 課程表（可收合） -->
+  <details class="block-collapse">
+    <summary>課程表<span class="toggle-hint">（點我展開）</span></summary>
+    <div class="collapse-body">
     <p class="block-sub">每堂 90 分鐘（30 分鐘體適能測驗 + 60 分鐘運動課程）</p>
 
     <details class="sched" open>
@@ -769,7 +804,8 @@
       <div class="sched-note">📍 澎澄極限運動教室｜🎁 全勤五堂加碼再贈送「皇家多元活動中心課程一堂」；每堂課後均贈送介丘咖啡特調・優質蛋白奶昔 1 杯</div>
       <table class="sched-tbl" id="sched-pc"></table>
     </details>
-  </div>
+    </div>
+  </details>
 
   <!-- 會員福利 / 早鳥 -->
   <div class="block">
