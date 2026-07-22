@@ -669,7 +669,7 @@
   <!-- 價目卡 -->
   <div class="price-cards">
     <div class="price-card general">
-      <div class="card-head">一般學員</div>
+      <div class="card-head">全民運動推廣價</div>
       <ul>
         <li><span>24堂完整班<span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
         <li><span>12堂精選班<span class="orig">原價 $3,000</span></span><span class="p">2,000元</span></li>
@@ -678,7 +678,7 @@
       </ul>
     </div>
     <div class="price-card member">
-      <div class="card-head">👑 協會會員</div>
+      <div class="card-head">👑 會員優惠價</div>
       <ul>
         <li><span>24堂完整班</span><span class="p">3,400元</span></li>
         <li><span>12堂精選班</span><span class="p">1,900元</span></li>
@@ -843,8 +843,8 @@
         <div class="field">
           <label class="f-label">身分別 <span class="req">＊</span></label>
           <div class="pills" id="identity-pills">
-            <label class="pill"><input type="radio" name="identity" value="一般學員" checked><span>一般學員</span></label>
-            <label class="pill orange"><input type="radio" name="identity" value="協會會員"><span>👑 協會會員</span></label>
+            <label class="pill"><input type="radio" name="identity" value="全民運動推廣價" checked><span>全民運動推廣價</span></label>
+            <label class="pill orange"><input type="radio" name="identity" value="會員優惠價"><span>👑 會員優惠價</span></label>
           </div>
         </div>
 
@@ -953,18 +953,18 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-7XPFOJ4qM5g5
 
 // 價目表（顯示用；實際入帳金額以後端為準）
 var PRICES = {
-  "24堂完整班":        { "一般學員": 3600, "協會會員": 3400, orig: "原價 $6,000" },
-  "12堂精選班":        { "一般學員": 2000, "協會會員": 1900, orig: "原價 $3,000" },
-  "6堂體驗班":         { "一般學員": 1100, "協會會員": 1050, orig: "原價 $1,500" },
-  "澎澄運動班（5堂+1）": { "一般學員": 1500, "協會會員": 1400, orig: "單堂體驗價 $450" },
-  "單堂課程體驗":      { "一般學員": 250,  "協會會員": 250,  orig: "" }
+  "24堂完整班":        { "全民運動推廣價": 3600, "會員優惠價": 3400, orig: "原價 $6,000" },
+  "12堂精選班":        { "全民運動推廣價": 2000, "會員優惠價": 1900, orig: "原價 $3,000" },
+  "6堂體驗班":         { "全民運動推廣價": 1100, "會員優惠價": 1050, orig: "原價 $1,500" },
+  "澎澄運動班（5堂+1）": { "全民運動推廣價": 1500, "會員優惠價": 1400, orig: "單堂體驗價 $450" },
+  "單堂課程體驗":      { "全民運動推廣價": 250,  "會員優惠價": 250,  orig: "" }
 };
 
 function $(id) { return document.getElementById(id); }
 
 function currentIdentity() {
   var r = document.querySelector('input[name="identity"]:checked');
-  return r ? r.value : "一般學員";
+  return r ? r.value : "全民運動推廣價";
 }
 function currentPlan() {
   var r = document.querySelector('input[name="plan"]:checked');
@@ -990,12 +990,12 @@ function renderPlans() {
 
   // 依身分別顯示提示標題，並讓價格跳一下（讓「浮起來／消掉」看得清楚）
   var hint = $("plan-hint");
-  if (identity === "協會會員") {
+  if (identity === "會員優惠價") {
     hint.className = "plan-hint member";
-    hint.textContent = "👑 目前顯示【協會會員】優惠價";
+    hint.textContent = "👑 目前顯示【會員優惠價】";
   } else {
     hint.className = "plan-hint";
-    hint.textContent = "🏷️ 目前顯示【一般學員】價格";
+    hint.textContent = "🏷️ 目前顯示【全民運動推廣價】";
   }
   var prices = document.querySelectorAll('.plan-price');
   for (var j = 0; j < prices.length; j++) {
