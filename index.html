@@ -423,6 +423,24 @@
   #closed-view h2 { color: var(--red); font-size: 28px; font-weight: 900; margin: 8px 0 14px; }
   #closed-notice { white-space: pre-line; font-size: 19px; font-weight: 500; text-align: left; background: #FDF0F0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
 
+  /* ===== 首頁官方 LINE 區塊 ===== */
+  .line-block {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+  }
+  .line-block .line-qr {
+    width: 200px;
+    height: 200px;
+    max-width: 70vw;
+    border-radius: 12px;
+    border: 1px solid #E3DCCB;
+  }
+  .line-block .line-tip { font-size: 18px; font-weight: 700; margin: 12px 0 16px; }
+  .line-block .line-tip b { color: #06C755; }
+
   /* ===== 頁尾 ===== */
   footer { text-align: center; margin-top: 44px; color: var(--gray); font-size: 16px; }
   footer .org { font-weight: 900; color: var(--teal); font-size: 18px; }
@@ -904,6 +922,17 @@
         <p></p>
         <a class="btn-line" href="https://lin.ee/vPda2yX" target="_blank" rel="noopener">加入官方 LINE</a>
       </div>
+    </div>
+  </div>
+
+  <!-- 官方 LINE（首頁常駐） -->
+  <div class="block">
+    <h2 class="block-title">有問題？歡迎問我們</h2>
+    <p class="block-sub">課程、費用、報名問題，都可以直接問官方 LINE</p>
+    <div class="line-block">
+      <img class="line-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Flin.ee%2FvPda2yX" alt="皇家樂活官方 LINE QR code">
+      <p class="line-tip">掃描 QR code 或點下方按鈕，加入<b>皇家樂活官方 LINE</b></p>
+      <a class="btn-line" href="https://lin.ee/vPda2yX" target="_blank" rel="noopener">加入官方 LINE</a>
     </div>
   </div>
 
