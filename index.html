@@ -315,6 +315,27 @@
   .plan-orig { font-size: 14px; color: var(--gray); text-decoration: line-through; font-weight: 400; display: block; }
   .plan-price { font-weight: 900; font-size: 24px; color: var(--red); white-space: nowrap; }
 
+  /* 「會員優惠價」限協會會員的提醒 */
+  .member-only-note {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--orange);
+    background: var(--orange-light);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .member-only-note b { color: var(--red); }
+  .price-card .card-head .head-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    opacity: .95;
+    margin-top: 2px;
+  }
+
   /* 依身分別切換的價格提示標題 */
   .plan-hint {
     display: flex;
@@ -832,7 +853,7 @@
         </ul>
       </div>
       <div class="price-card member">
-        <div class="card-head">👑 會員優惠價</div>
+        <div class="card-head">👑 會員優惠價<span class="head-sub">協會會員專屬</span></div>
         <ul>
           <li><span>24堂完整班</span><span class="p">3,400元</span></li>
           <li><span>12堂精選班</span><span class="p">1,900元</span></li>
@@ -868,6 +889,7 @@
             <label class="pill"><input type="radio" name="identity" value="全民運動推廣價" checked><span>全民運動推廣價</span></label>
             <label class="pill orange"><input type="radio" name="identity" value="會員優惠價"><span>👑 會員優惠價</span></label>
           </div>
+          <p class="member-only-note">👑「會員優惠價」為<b>協會會員專屬</b>，非會員請選「全民運動推廣價」</p>
         </div>
 
         <div class="field">
