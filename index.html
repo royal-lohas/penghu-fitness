@@ -569,6 +569,70 @@
     border-radius: 999px;
   }
 
+  /* ===== 課程內容（兩階段） ===== */
+  .stage-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+    margin-bottom: 14px;
+  }
+  .stage-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--teal-dark);
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .stage-title .stage-no {
+    background: var(--teal);
+    color: var(--white);
+    font-size: 15px;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .stage-title .stage-min {
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 15px;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .stage-desc { font-size: 17px; line-height: 1.65; margin-bottom: 10px; }
+  .stage-desc b { color: var(--orange); }
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    font-size: 17px;
+    line-height: 1.55;
+    padding: 6px 0 6px 28px;
+    position: relative;
+    border-bottom: 1px dashed #EEE8DA;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 2px;
+    color: var(--teal);
+    font-weight: 900;
+  }
+  .stage-note {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .stage-card.plan-feature { background: var(--orange-light); border: 2px solid var(--orange); }
+  .stage-card.plan-feature .stage-title { color: var(--orange); }
+  .stage-card.plan-feature .check-list li::before { color: var(--orange); }
+  .stage-card.plan-feature .check-list li { border-bottom-color: #F5D9C6; }
+
   /* ===== 五大特色 ===== */
   .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .feature-card {
@@ -716,6 +780,53 @@
       <div class="feature-card"><div class="fi">👥</div><h3>多元訓練</h3><p>肌力·核心·有氧<br>伸展·平衡·協調</p></div>
     </div>
   </div>
+
+  <!-- 課程內容（可收合） -->
+  <details class="block-collapse">
+    <summary>課程內容<span class="toggle-hint">（點我展開）</span></summary>
+    <div class="collapse-body">
+      <p class="block-sub">每堂 90 分鐘＝ 30 分鐘體適能檢測 ＋ 60 分鐘運動課程</p>
+
+      <div class="stage-card">
+        <h3 class="stage-title"><span class="stage-no">第一階段</span>體適能檢測與健康促進<span class="stage-min">30 分鐘</span></h3>
+        <p class="stage-desc">透過簡易體適能檢測及健康促進活動，建立學員健康管理觀念，內容包含：</p>
+        <ul class="check-list">
+          <li>身高、體重、BMI 測量</li>
+          <li>身體組成分析（體脂肪率、肌肉量、內臟脂肪、體水份率）</li>
+          <li>血壓檢測</li>
+          <li>血氧檢測</li>
+          <li>抗氧化健康指數檢測</li>
+          <li>三分鐘登階心肺耐力測驗</li>
+          <li>坐姿體前彎柔軟度測驗</li>
+          <li>仰臥起坐肌耐力測試</li>
+          <li>一分鐘坐站測驗</li>
+          <li>平衡能力測驗</li>
+          <li>身體反應測試</li>
+          <li>健康運動知識宣導</li>
+          <li>運動飲食營養知識宣導</li>
+          <li>運動舒緩按摩知識宣導</li>
+        </ul>
+        <p class="stage-note">📋 並定期於課程前、中、後進行追蹤紀錄，作為課程成效評估依據。</p>
+      </div>
+
+      <div class="stage-card">
+        <h3 class="stage-title"><span class="stage-no">第二階段</span>多元增肌運動課程<span class="stage-min">60 分鐘</span></h3>
+        <p class="stage-desc">透過<b>彈力帶、注水啞鈴、瑜珈球／墊、筋膜球、滾筒及徒手訓練</b>等方式進行，提升學員<b>肌力耐力、平衡能力、反應能力、柔軟度及心肺耐力</b>。</p>
+        <p class="stage-note">🗓️ 每堂課程主題依上方「課程表」安排。</p>
+      </div>
+
+      <div class="stage-card plan-feature">
+        <h3 class="stage-title">本計畫特色</h3>
+        <ul class="check-list">
+          <li>結合體適能健康檢測與運動介入服務</li>
+          <li>推動女性及職工族群分眾化運動課程</li>
+          <li>強化肌力、核心及功能性動作能力</li>
+          <li>改善久坐族群常見肩頸腰背不適問題</li>
+          <li>建立規律運動與自主健康管理習慣</li>
+        </ul>
+      </div>
+    </div>
+  </details>
 
   <!-- 上課地點 -->
   <div class="block">
