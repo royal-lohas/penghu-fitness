@@ -33,6 +33,77 @@
   }
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 60px; }
 
+  /* ===== 首頁影片主視覺 ===== */
+  .hero-video {
+    position: relative;
+    width: 100%;
+    height: 68vh;
+    min-height: 360px;
+    max-height: 640px;
+    overflow: hidden;
+    background: var(--teal-dark); /* 影片與封面都失敗時的底色 */
+  }
+  .hero-video video,
+  .hero-video .hv-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-video .hv-cover {
+    display: none; /* 平時隱藏；影片載入失敗或減少動態時才顯示 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .hero-video .hv-overlay {
+    position: absolute;
+    inset: 0;
+    /* 半透明深色遮罩，確保文字清楚 */
+    background: linear-gradient(180deg, rgba(15,50,46,.35) 0%, rgba(15,50,46,.5) 55%, rgba(15,50,46,.8) 100%);
+    z-index: 1;
+  }
+  .hero-video .hv-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 18px;
+    color: var(--white);
+  }
+  .hv-content h1 {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 6px;
+    text-shadow: 2px 3px 10px rgba(0,0,0,.55);
+  }
+  .hv-content .hv-sub {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 12px 0 24px;
+    text-shadow: 1px 2px 8px rgba(0,0,0,.55);
+  }
+  .hv-content .hv-btn {
+    box-shadow: 0 6px 0 #B93538, 0 8px 20px rgba(0,0,0,.35);
+  }
+  @media (max-width: 600px) {
+    .hero-video { height: 60vh; min-height: 320px; }
+    .hv-content h1 { font-size: 40px; letter-spacing: 4px; }
+    .hv-content .hv-sub { font-size: 20px; margin: 10px 0 20px; }
+  }
+  /* 使用者開啟「減少動態效果」：不播放影片、改顯示封面圖 */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video video { display: none !important; }
+    .hero-video .hv-cover { display: block !important; }
+  }
+
   /* ===== 頂部黃色斜帶 ===== */
   .top-banner {
     background: var(--yellow);
@@ -403,9 +474,150 @@
   }
   .qa-item summary::before { content: "❓ "; }
   .qa-item p { padding: 0 16px 14px; font-size: 17px; color: #4A5654; }
+
+  /* ===== 內容區塊共用 ===== */
+  .block { margin-top: 40px; }
+  .block-title {
+    text-align: center;
+    color: var(--teal);
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .block-sub { text-align: center; color: var(--gray); font-size: 17px; font-weight: 700; margin-bottom: 18px; }
+  .open-badge {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 16px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 18px;
+    padding: 6px 22px;
+    border-radius: 999px;
+  }
+
+  /* ===== 五大特色 ===== */
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feature-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+  }
+  .feature-card .fi { font-size: 40px; }
+  .feature-card h3 { color: var(--teal-dark); font-size: 21px; font-weight: 900; margin: 6px 0 4px; }
+  .feature-card p { font-size: 16px; color: #4A5654; line-height: 1.5; }
+
+  /* ===== 上課地點 / 單位 ===== */
+  .loc-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+    margin-bottom: 12px;
+  }
+  .loc-card h3 { color: var(--orange); font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .loc-card p { font-size: 18px; font-weight: 700; }
+  .loc-card .addr { color: #4A5654; font-weight: 500; font-size: 17px; }
+  .org-line { text-align: center; font-size: 16px; color: var(--gray); margin-top: 10px; line-height: 1.8; }
+  .org-line b { color: var(--teal); }
+
+  /* ===== 教練陣容 ===== */
+  .coach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .coach-grid { grid-template-columns: 1fr; } }
+  .coach-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 16px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+    text-align: center;
+  }
+  .coach-avatar {
+    width: 64px; height: 64px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    border: 2px solid var(--teal);
+    color: var(--teal-dark);
+    font-size: 30px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .coach-name { color: var(--teal); font-size: 21px; font-weight: 900; margin-bottom: 8px; }
+  .coach-creds { list-style: none; padding: 0; text-align: left; }
+  .coach-creds li { font-size: 15px; color: #4A5654; line-height: 1.45; padding-left: 16px; position: relative; margin-bottom: 4px; }
+  .coach-creds li::before { content: "•"; color: var(--orange); position: absolute; left: 2px; font-weight: 900; }
+
+  /* ===== 課程表 ===== */
+  .sched {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+    margin-bottom: 14px;
+  }
+  .sched > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 18px;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 900;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sched > summary::-webkit-details-marker { display: none; }
+  .sched > summary::after { content: "▾"; font-size: 20px; }
+  .sched[open] > summary::after { content: "▴"; }
+  .sched-note { padding: 12px 16px; font-size: 15px; color: #4A5654; background: var(--cream); }
+  .sched-tbl { width: 100%; border-collapse: collapse; }
+  .sched-tbl td { padding: 11px 8px; border-bottom: 1px solid #EEE8DA; font-size: 16px; vertical-align: middle; }
+  .sched-tbl .d { font-weight: 900; color: var(--teal-dark); white-space: nowrap; }
+  .sched-tbl .wk { font-size: 13px; color: var(--gray); display: block; font-weight: 500; }
+  .sched-tbl .t { color: #4A5654; white-space: nowrap; font-size: 14px; }
+  .sched-tbl .c { font-weight: 700; }
+  .sched-tbl .v { font-size: 13px; color: var(--gray); white-space: nowrap; }
+  .sched-tbl tr.pc { background: var(--orange-light); }
+  .sched-tbl tr.pc .v, .sched-tbl tr.pc .c { color: var(--orange); }
+  .sched-tbl tr.pc .d { color: var(--orange); }
+
+  /* ===== 會員福利 / 早鳥 ===== */
+  .benefit-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .07);
+    margin-bottom: 12px;
+  }
+  .benefit-card h3 { color: var(--teal); font-size: 21px; font-weight: 900; margin-bottom: 8px; }
+  .fee-line { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .fee-line b { color: var(--red); }
+  .benefit-card ul { list-style: none; padding: 0; }
+  .benefit-card li { font-size: 17px; padding: 5px 0 5px 26px; position: relative; }
+  .benefit-card li::before { content: "✔"; color: var(--teal); position: absolute; left: 2px; font-weight: 900; }
+  .earlybird { background: var(--orange-light); border: 2px solid var(--orange); }
+  .earlybird h3 { color: var(--orange); }
+  .earlybird .hl { color: var(--red); font-weight: 900; }
 </style>
 </head>
 <body>
+
+<!-- 首頁影片主視覺（滿版、自動播放、靜音、循環；載入失敗或減少動態時顯示封面圖） -->
+<section class="hero-video">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto"
+         poster="assets/images/fitness-hero-cover.webp">
+    <source src="assets/videos/fitness-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hv-cover" id="hv-cover" style="background-image:url('assets/images/fitness-hero-cover.webp')"></div>
+  <div class="hv-overlay"></div>
+  <div class="hv-content">
+    <h1>澎湖肌力動起來！</h1>
+    <p class="hv-sub">健康增肌多元運動班</p>
+    <a href="#signup" class="btn-cta hv-btn">立即報名</a>
+  </div>
+</section>
 
 <div class="top-banner"><span>一起運動・一起變健康！</span></div>
 
@@ -430,7 +642,7 @@
         <li><span>24堂完整班<span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
         <li><span>12堂精選班<span class="orig">原價 $3,000</span></span><span class="p">2,000元</span></li>
         <li><span>6堂體驗班<span class="orig">原價 $1,500</span></span><span class="p">1,100元</span></li>
-        <li><span>澎澄運動班（5堂+1）<span class="orig">單堂原價 $380</span></span><span class="p">1,500元</span></li>
+        <li><span>澎澄運動班（5堂+1）<span class="orig">單堂體驗價 $450</span></span><span class="p">1,500元</span></li>
       </ul>
     </div>
     <div class="price-card member">
@@ -445,6 +657,143 @@
   </div>
 
   <div class="cta-row"><a class="btn-cta" href="#signup">立即報名</a></div>
+
+  <!-- 五大特色 -->
+  <div class="block">
+    <h2 class="block-title">課程特色</h2>
+    <p class="block-sub">正確體位發力指導 · 科學肌力訓練</p>
+    <span class="open-badge">8/02 週日正式開課 · 熱烈招生中</span>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="fi">💪</div><h3>增強肌力</h3><p>提升肌肉力量<br>改善體態線條</p></div>
+      <div class="feature-card"><div class="fi">❤️</div><h3>核心有氧</h3><p>提升心肺耐力<br>增加身體活力</p></div>
+      <div class="feature-card"><div class="fi">🧍</div><h3>舒緩痠痛</h3><p>改善肩頸腰背<br>提升活動能力</p></div>
+      <div class="feature-card"><div class="fi">👥</div><h3>多元訓練</h3><p>肌力·核心·有氧<br>伸展·平衡·協調</p></div>
+    </div>
+  </div>
+
+  <!-- 上課地點 -->
+  <div class="block">
+    <h2 class="block-title">上課地點</h2>
+    <div class="loc-card">
+      <h3>📍 皇家多元活動中心</h3>
+      <p class="addr">馬公市新生路 439 號 2 樓</p>
+    </div>
+    <div class="loc-card">
+      <h3>📍 澎澄極限運動教室</h3>
+      <p class="addr">澎湖縣馬公市光復里同和路 158 號 4 樓</p>
+    </div>
+    <p class="org-line">
+      指導單位：<b>運動部全民運動署 · 澎湖縣政府</b><br>
+      主辦單位：<b>澎湖縣皇家樂活健康運動協會</b>
+    </p>
+  </div>
+
+  <!-- 教練陣容 -->
+  <div class="block">
+    <h2 class="block-title">皇家教練陣容</h2>
+    <p class="block-sub">專業證照師資 · 安心跟著練</p>
+    <div class="coach-grid">
+      <div class="coach-card">
+        <div class="coach-avatar">哲</div>
+        <div class="coach-name">林哲玄 教練</div>
+        <ul class="coach-creds">
+          <li>NSCA-CPT 美國肌力與體能協會私人教練認證</li>
+          <li>SNPA 運動營養實務研習認證</li>
+          <li>台灣急救推廣中心 CPR+AED 急救證</li>
+        </ul>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">國</div>
+        <div class="coach-name">林國智 教練</div>
+        <ul class="coach-creds">
+          <li>中華民國 健身 C 級教練證照</li>
+          <li>AFAA 美國體適能教練證照</li>
+          <li>NASM 美國國家運動醫學學會 營養教練證照</li>
+        </ul>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">致</div>
+        <div class="coach-name">黃致宏 教練</div>
+        <ul class="coach-creds">
+          <li>中華民國健身 B 級教練證照</li>
+          <li>前國家保齡球國手</li>
+          <li>台灣國立體育大學</li>
+          <li>皇家增肌多元運動班指導教練</li>
+        </ul>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">菁</div>
+        <div class="coach-name">葛菁菁 教練</div>
+        <ul class="coach-creds">
+          <li>中華民國健身協會 C 級教練</li>
+          <li>皇家樂活健康運動協會專任教練</li>
+          <li>皇家多元增肌運動班各社區專任教練</li>
+          <li>澎湖縣社區規劃師</li>
+        </ul>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">進</div>
+        <div class="coach-name">邱進榮 教練</div>
+        <ul class="coach-creds">
+          <li>中華民國 C 級健身教練證照</li>
+          <li>皇家增肌多元運動班指導教練</li>
+          <li>屏東東港環美社區班指導教練</li>
+          <li>高雄岡山社區運動班指導教練</li>
+        </ul>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">奕</div>
+        <div class="coach-name">李奕墩 教練</div>
+        <ul class="coach-creds">
+          <li>中華民國健身 C 級教練證照</li>
+          <li>樂齡功能性平衡訓練教練證照</li>
+          <li>嘉義縣中埔鄉樂齡體適能健身教練</li>
+          <li>嘉義縣約翰樂活護理之家健身教練</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 課程表 -->
+  <div class="block">
+    <h2 class="block-title">課程表</h2>
+    <p class="block-sub">每堂 90 分鐘（30 分鐘體適能測驗 + 60 分鐘運動課程）</p>
+
+    <details class="sched" open>
+      <summary>🏛️ 皇家多元活動中心（8/02～11/04）</summary>
+      <table class="sched-tbl" id="sched-main"></table>
+    </details>
+
+    <details class="sched">
+      <summary>🏅 澎澄運動班（5 堂 +1）</summary>
+      <div class="sched-note">📍 澎澄極限運動教室｜🎁 全勤五堂加碼再贈送「皇家多元活動中心課程一堂」；每堂課後均贈送介丘咖啡特調・優質蛋白奶昔 1 杯</div>
+      <table class="sched-tbl" id="sched-pc"></table>
+    </details>
+  </div>
+
+  <!-- 會員福利 / 早鳥 -->
+  <div class="block">
+    <h2 class="block-title">會員福利 &amp; 優惠</h2>
+    <div class="benefit-card">
+      <h3>👑 協會會員福利</h3>
+      <p class="fee-line">入會費 <b>200 元</b>　常年會費 <b>200 元／年</b></p>
+      <ul>
+        <li>課程會員優惠價</li>
+        <li>優先報名活動</li>
+        <li>優先錄取熱門課程</li>
+        <li>會員專屬健康講座</li>
+        <li>合作店家優惠（陸續增加）</li>
+      </ul>
+    </div>
+    <div class="benefit-card earlybird">
+      <h3>⏰ 早鳥續班雙重優惠</h3>
+      <p style="font-size:17px; font-weight:700; margin-bottom:6px;">舊學員於結業前完成下一期報名：</p>
+      <ul>
+        <li><span class="hl">送課程抵用金 100～200 元</span></li>
+        <li>再加送（三選一）：<span class="hl">跪墊／筋膜球／彈力帶</span></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- 報名表單 -->
   <div id="signup">
@@ -540,6 +889,37 @@
 </div>
 
 <script>
+// ====== 首頁影片主視覺：載入失敗或「減少動態」時改顯示封面圖 ======
+(function () {
+  var video = document.getElementById("hero-video");
+  var cover = document.getElementById("hv-cover");
+  if (!video || !cover) return;
+
+  function showCover() {
+    video.style.display = "none";
+    cover.style.display = "block";
+    try { video.pause(); } catch (e) {}
+  }
+
+  // 影片（或來源）載入失敗 → 顯示封面圖
+  video.addEventListener("error", showCover);
+  var source = video.querySelector("source");
+  if (source) source.addEventListener("error", showCover);
+  // 有些瀏覽器抓不到檔案時只會停在 poster；補一層保險
+  video.addEventListener("stalled", function () { if (video.networkState === 3) showCover(); });
+
+  // 使用者開啟「減少動態效果」→ 停止播放、顯示封面圖
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function applyReducedMotion() { if (mq.matches) showCover(); }
+  applyReducedMotion();
+  if (mq.addEventListener) mq.addEventListener("change", applyReducedMotion);
+  else if (mq.addListener) mq.addListener(applyReducedMotion);
+
+  // 儘量觸發自動播放（部分手機需要）；被擋下也沒關係，poster/封面會顯示
+  var p = video.play && video.play();
+  if (p && typeof p.catch === "function") p.catch(function () {});
+})();
+
 // ====== 後端設定（部署 Apps Script 之後，把 /exec 網址貼進來）======
 var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-7XPFOJ4qM5g5foAeu547LabJQkXYIheIT80bVXCGLcu1akv4hzufKIgLcPrfBG16VA/exec";
 
@@ -548,7 +928,7 @@ var PRICES = {
   "24堂完整班":        { "一般學員": 3600, "協會會員": 3400, orig: "原價 $6,000" },
   "12堂精選班":        { "一般學員": 2000, "協會會員": 1900, orig: "原價 $3,000" },
   "6堂體驗班":         { "一般學員": 1100, "協會會員": 1050, orig: "原價 $1,500" },
-  "澎澄運動班（5堂+1）": { "一般學員": 1500, "協會會員": 1400, orig: "單堂原價 $380" },
+  "澎澄運動班（5堂+1）": { "一般學員": 1500, "協會會員": 1400, orig: "單堂體驗價 $450" },
   "單堂課程體驗":      { "一般學員": 250,  "協會會員": 250,  orig: "" }
 };
 
@@ -607,6 +987,64 @@ function updateAmount() {
 var identityInputs = document.querySelectorAll('input[name="identity"]');
 for (var i = 0; i < identityInputs.length; i++) identityInputs[i].addEventListener("change", renderPlans);
 renderPlans();
+
+// ====== 課程表 ======
+// 皇家多元活動中心主課表：[日期, 週, 時間, 課程, 地點]
+var SCHEDULE_MAIN = [
+  ["8/02","週日","14:30–16:00","核心伸展入門訓練","皇家多元活動中心"],
+  ["8/05","週三","19:30–21:00","肌力與平衡力提升訓練","皇家多元活動中心"],
+  ["8/12","週三","19:30–21:00","全身協調體能訓練","皇家多元活動中心"],
+  ["8/16","週日","14:30–16:00","核心穩定肌力訓練","澎澄極限運動教室"],
+  ["8/19","週三","19:30–21:00","全身有氧樂活舒鬆運動","皇家多元活動中心"],
+  ["8/23","週日","14:30–16:00","樂活肌力循環訓練","皇家多元活動中心"],
+  ["8/26","週三","19:30–21:00","核心肌群重量訓練","皇家多元活動中心"],
+  ["8/30","週日","14:30–16:00","功能性肌力訓練","皇家多元活動中心"],
+  ["9/02","週三","19:30–21:00","核心有氧進階挑戰","皇家多元活動中心"],
+  ["9/06","週日","14:30–16:00","增肌燃脂有氧訓練","皇家多元活動中心"],
+  ["9/09","週三","19:30–21:00","敏捷反應與協調訓練","皇家多元活動中心"],
+  ["9/13","週日","14:30–16:00","上肢肌力與姿勢改善","皇家多元活動中心"],
+  ["9/16","週三","19:30–21:00","肌力強化有氧訓練","皇家多元活動中心"],
+  ["9/20","週日","14:30–16:00","TABATA平衡有氧","澎澄極限運動教室"],
+  ["9/23","週三","19:30–21:00","全身肌耐力循環運動","皇家多元活動中心"],
+  ["9/27","週日","14:30–16:00","下肢肌力與姿勢改善","皇家多元活動中心"],
+  ["9/30","週三","19:30–21:00","下肢力量與行動力提升","皇家多元活動中心"],
+  ["10/04","週日","14:30–16:00","輕重量肌力訓練","皇家多元活動中心"],
+  ["10/07","週三","19:30–21:00","健康體態伸展運動","皇家多元活動中心"],
+  ["10/11","週日","14:30–16:00","全身活力循環訓練","皇家多元活動中心"],
+  ["10/14","週三","19:30–21:00","健康啟動全身肌力活化","皇家多元活動中心"],
+  ["10/18","週日","14:30–16:00","平衡肌力綜合訓練","皇家多元活動中心"],
+  ["10/21","週三","19:30–21:00","協力合作運動挑戰","皇家多元活動中心"],
+  ["10/25","週日","14:30–16:00","多元體適能綜合訓練","澎澄極限運動教室"],
+  ["10/28","週三","19:30–21:00","核心椅起肌力訓練","皇家多元活動中心"],
+  ["11/01","週日","14:30–16:00","重量肌力強化訓練","皇家多元活動中心"],
+  ["11/04","週三","19:30–21:00","健康體態伸展 + 有氧運動","皇家多元活動中心"]
+];
+
+// 澎澄運動班（5堂+1）：[日期, 週, 時間, 課程, 教練]
+var SCHEDULE_PC = [
+  ["8/16","週日","14:30–16:00","核心穩定肌力訓練","林哲玄教練"],
+  ["9/20","週日","14:30–16:00","TABATA平衡有氧","李奕墩教練"],
+  ["10/25","週日","14:30–16:00","多元體適能綜合訓練","林國智教練"],
+  ["11/15","週日","14:30–16:00","彈力帶器械模擬訓練","邱進榮教練"],
+  ["12/13","週日","14:30–16:00","繩梯敏捷核心協調訓練","邱進榮教練"]
+];
+
+function renderSchedule(id, rows, highlightPC) {
+  var el = $(id);
+  if (!el) return;
+  var html = "";
+  rows.forEach(function (r) {
+    var isPC = highlightPC && r[4] === "澎澄極限運動教室";
+    html += '<tr' + (isPC ? ' class="pc"' : '') + '>' +
+      '<td class="d">' + r[0] + '<span class="wk">' + r[1] + '</span></td>' +
+      '<td class="t">' + r[2] + '</td>' +
+      '<td class="c">' + r[3] + '</td>' +
+      '<td class="v">' + r[4] + '</td></tr>';
+  });
+  el.innerHTML = html;
+}
+renderSchedule("sched-main", SCHEDULE_MAIN, true);
+renderSchedule("sched-pc", SCHEDULE_PC, false);
 
 // ====== JSONP 小工具 ======
 var jsonpCounter = 0;
