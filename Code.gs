@@ -23,6 +23,7 @@ const DEFAULT_FAQ = [
   ["費用怎麼繳？", "報名成功後，畫面會顯示轉帳資訊（郵局代號、戶名、帳號），依指示轉帳即可，我們會另行確認收款。"],
   ["協會會員價怎麼認定？", "只要是澎湖縣皇家樂活健康運動協會的會員，即可用會員價報名。不確定自己是不是會員，歡迎透過官方 LINE 詢問。"],
   ["可以先體驗一堂再決定嗎？", "可以！單堂課程體驗價只要 $250，歡迎先來體驗看看再報名完整課程。"],
+  ["報名後可以更動或取消課程嗎？", "可以，請於該堂課開始兩週前透過官方 LINE 告知我們，以便我們安排上課人數。"],
   ["還有其他問題怎麼辦？", "歡迎加入皇家樂活官方 LINE 詢問，我們會盡快回覆您！"]
 ];
 
@@ -32,6 +33,7 @@ const REGISTRATION_HEADERS = [
   "聯絡電話",
   "身分別",
   "報名方案",
+  "選擇課程",
   "應繳金額",
   "特殊狀況或備註",
   "轉帳後五碼",
@@ -57,6 +59,17 @@ const PRICES = {
   "6堂體驗班": { "全民運動補助方案": 1100, "會員優惠價": 1050, original: "原價 $1,500" },
   "澎澄運動班（5堂+1）": { "全民運動補助方案": 1500, "會員優惠價": 1400, original: "單堂原價 $380" },
   "單堂課程體驗": { "全民運動補助方案": 250, "會員優惠價": 250, original: "" }
+};
+
+// 每個方案要選幾堂課（前台 index.html 的 PLAN_COURSES 也是同一套規則）
+// 「24堂完整班」「澎澄運動班」是整份課表都包含，前台會自動帶入全部日期
+// ⚠️ 如果之後課表堂數有增減（改 index.html 的課程表），這裡的數字也要跟著改
+const PLAN_COURSE_COUNT = {
+  "24堂完整班": 24,
+  "12堂精選班": 12,
+  "6堂體驗班": 6,
+  "澎澄運動班（5堂+1）": 5,
+  "單堂課程體驗": 1
 };
 
 function doGet(e) {
@@ -95,16 +108,35 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("報名系統")
     .addItem("整理報名資料（依時間排序）", "sortRegistrations")
-    .addItem("更新報名資料表頭（改名/新增欄位，保留既有資料）", "updateRegistrationHeaders")
+    .addItem("補上新欄位（例如「選擇課程」，保留既有資料）", "updateRegistrationHeaders")
     .addItem("重建報名資料表（更新欄位，僅在還沒有正式報名資料時使用）", "rebuildRegistrationSheet")
     .addToUi();
 }
 
+// 補上程式有、但試算表還沒有的欄位（例如新增的「選擇課程」）
+// 會用「插入空白欄」的方式加，既有報名資料會整欄跟著移動，不會錯格
 function updateRegistrationHeaders() {
   const sheet = getSs_().getSheetByName(SHEETS.registrations);
+  const headers = getHeaders_(sheet);
+  const added = [];
+
+  REGISTRATION_HEADERS.forEach(function (target, i) {
+    if (headers.indexOf(target) !== -1) return; // 已經有這欄就不動
+    sheet.insertColumnBefore(i + 1);
+    sheet.getRange(1, i + 1).setValue(target);
+    headers.splice(i, 0, target);
+    added.push(target);
+  });
+
   sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length).setValues([REGISTRATION_HEADERS]);
-  sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length).setFontWeight("bold").setBackground("#1F7A70").setFontColor("#ffffff");
-  SpreadsheetApp.getActive().toast("已更新報名資料表頭欄位（既有資料不受影響）。", "完成", 5);
+  sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length)
+    .setFontWeight("bold").setBackground("#1F7A70").setFontColor("#ffffff");
+  sheet.autoResizeColumns(1, REGISTRATION_HEADERS.length);
+
+  const message = added.length
+    ? "已新增欄位：" + added.join("、") + "（既有資料已整欄對齊，沒有錯格）"
+    : "欄位已是最新，沒有需要新增的。";
+  SpreadsheetApp.getActive().toast(message, "完成", 6);
 }
 
 function rebuildRegistrationSheet() {
@@ -270,36 +302,96 @@ function submitRegistration_(params) {
     return { status: "error", message: "報名方案選項不正確" };
   }
 
+  const courseResult = parseCourses_(params.courses, plan);
+  if (courseResult.error) {
+    return { status: "error", message: courseResult.error };
+  }
+
   const price = PRICES[plan][identity];
 
   const sheet = getSs_().getSheetByName(SHEETS.registrations);
+  const headers = getHeaders_(sheet);
 
   // 同姓名 + 同電話 + 同方案 視為重複報名（仍會記錄，前台會提醒）
+  const colName = headers.indexOf("姓名");
+  const colPhone = headers.indexOf("聯絡電話");
+  const colPlan = headers.indexOf("報名方案");
   const isDuplicate = sheet.getDataRange().getValues().slice(1).some(function (row) {
-    return String(row[1]).trim() === name &&
-      String(row[2]).trim() === phone &&
-      String(row[4]).trim() === plan;
+    return String(row[colName]).trim() === name &&
+      String(row[colPhone]).trim() === phone &&
+      String(row[colPlan]).trim() === plan;
   });
 
-  sheet.appendRow([
-    new Date(),
-    name,
-    phone,
-    identity,
-    plan,
-    price,
-    note,
-    "",
-    "未繳費",
-    ""
-  ]);
+  appendByHeaders_(sheet, headers, {
+    "時間": new Date(),
+    "姓名": name,
+    "聯絡電話": phone,
+    "身分別": identity,
+    "報名方案": plan,
+    "選擇課程": courseResult.text,
+    "應繳金額": price,
+    "特殊狀況或備註": note,
+    "轉帳後五碼": "",
+    "繳費情況": "未繳費",
+    "管理備註": ""
+  });
 
   return {
     status: "success",
     duplicate: isDuplicate,
     name: name,
-    price: price
+    price: price,
+    courses: courseResult.text
   };
+}
+
+// 檢查前台送來的上課日期：堂數要對、格式要對（例：8/02）、不能重複
+function parseCourses_(raw, plan) {
+  // 相容處理：舊版報名頁（瀏覽器還留著舊快取）不會送這個參數，先放行不擋人報名
+  if (typeof raw === "undefined") {
+    return { text: "（舊版報名頁，未選課程）" };
+  }
+
+  const needed = PLAN_COURSE_COUNT[plan];
+  const list = String(raw || "")
+    .split(",")
+    .map(function (s) { return s.trim(); })
+    .filter(function (s) { return s; });
+
+  if (typeof needed === "number" && list.length !== needed) {
+    return { error: "請選擇 " + needed + " 堂上課日期（目前收到 " + list.length + " 堂）" };
+  }
+
+  const seen = {};
+  for (let i = 0; i < list.length; i++) {
+    if (!/^\d{1,2}\/\d{1,2}$/.test(list[i])) {
+      return { error: "上課日期格式不正確" };
+    }
+    if (seen[list[i]]) {
+      return { error: "上課日期有重複，請重新選擇" };
+    }
+    seen[list[i]] = true;
+  }
+
+  return { text: list.join("、") };
+}
+
+function getHeaders_(sheet) {
+  const width = Math.max(sheet.getLastColumn(), REGISTRATION_HEADERS.length);
+  const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(function (h) {
+    return String(h || "").trim();
+  });
+
+  // 表頭壞掉或還沒建立時，退回用程式裡的預設欄位順序，避免資料寫錯格
+  return headers.indexOf("姓名") === -1 ? REGISTRATION_HEADERS.slice() : headers;
+}
+
+// 依「表頭名稱」對位寫入：欄位順序被調整、或舊表還缺欄位，都不會把資料寫錯格
+function appendByHeaders_(sheet, headers, data) {
+  const row = headers.map(function (h) {
+    return Object.prototype.hasOwnProperty.call(data, h) ? data[h] : "";
+  });
+  sheet.appendRow(row);
 }
 
 function sortRegistrations() {

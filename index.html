@@ -357,6 +357,120 @@
   }
   .plan-price.flash { animation: priceflash .5s ease; display: inline-block; }
 
+  /* ===== 選擇上課日期 ===== */
+  .course-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+  }
+  .course-hint.full { background: #E7F6E9; color: #237A3C; }
+  .course-hint.over { background: #FBE4E4; color: #B93538; }
+  .course-hint.pc { background: var(--orange-light); color: var(--orange); }
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 2px solid #D8E4E1;
+    border-radius: 12px;
+    background: #FCFEFD;
+    -webkit-overflow-scrolling: touch;
+  }
+  .course-item { position: relative; }
+  .course-item input { position: absolute; opacity: 0; pointer-events: none; }
+  .course-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid #E7E0D2;
+    border-radius: 10px;
+    background: var(--white);
+    cursor: pointer;
+    user-select: none;
+  }
+  .course-item input:checked + .course-box {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .course-item input:disabled + .course-box { opacity: .42; cursor: not-allowed; }
+  .course-check {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid #D8E4E1;
+    background: var(--white);
+    color: transparent;
+    font-size: 17px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .course-item input:checked + .course-box .course-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+  .course-date { font-weight: 900; font-size: 17px; color: var(--teal-dark); white-space: nowrap; text-align: center; }
+  .course-date .course-wk { display: block; font-size: 12px; font-weight: 500; color: var(--gray); }
+  .course-main { flex: 1; min-width: 0; }
+  .course-name { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .course-time { display: block; font-size: 13px; color: var(--gray); }
+  /* 方案已包含全部課程時：整份清單為唯讀，但要維持清楚好讀（不變灰） */
+  .course-list.fixed .course-item input:disabled + .course-box { opacity: 1; cursor: default; }
+  .course-list.fixed .course-box {
+    cursor: default;
+    border-color: var(--teal-light);
+    background: var(--teal-light);
+  }
+  .course-list.fixed .course-check {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+  /* 澎澄班用橘色系（要壓過上面「已勾選」的藍綠色，選擇器要更明確）*/
+  .course-list.fixed.pc .course-item input:checked + .course-box {
+    border-color: #F5D9C6;
+    background: var(--orange-light);
+  }
+  .course-list.fixed.pc .course-item input:checked + .course-box .course-check {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .course-list.fixed.pc .course-date { color: var(--orange); }
+
+  /* ===== 注意事項 ===== */
+  .notice-card {
+    background: #FFF8E1;
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.65;
+    color: #6E5200;
+  }
+  .notice-card .notice-title {
+    display: block;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .notice-card b { color: var(--red); }
+
   .amount-bar {
     display: flex;
     justify-content: space-between;
@@ -1009,9 +1123,20 @@
           <div class="plan-list" id="plan-list"></div>
         </div>
 
+        <div class="field" id="course-field">
+          <label class="f-label">選擇上課日期 <span class="req">＊</span></label>
+          <div class="course-hint" id="course-hint"></div>
+          <div class="course-list" id="course-list"></div>
+        </div>
+
         <div class="field">
           <label class="f-label">特殊狀況或備註<span style="font-weight:400; font-size:16px; color:var(--gray)">（選填）</span></label>
           <textarea id="f-note" placeholder="例：膝蓋開過刀、有高血壓等，讓教練更了解您的狀況"></textarea>
+        </div>
+
+        <div class="notice-card">
+          <span class="notice-title">⚠️ 報名注意事項</span>
+          報名後如需<b>更動或取消課程</b>，請於該堂課<b>開始兩週前</b>透過<b>官方 LINE</b> 告知我們，以便安排上課人數，感謝您的配合！
         </div>
 
         <div class="amount-bar"><span>應繳金額</span><b id="amount-display">請先選擇方案</b></div>
@@ -1035,6 +1160,10 @@
         <p>戶名：澎湖縣皇家樂活健康運動協會 許怡節</p>
         <p>帳號：0041029-0667795</p>
         <p class="warn">⚠️ 請於報名後五天內完成轉帳，以保留名額，感謝您的配合！</p>
+      </div>
+      <div class="notice-card">
+        <span class="notice-title">⚠️ 更動或取消課程</span>
+        報名後如需<b>更動或取消課程</b>，請於該堂課<b>開始兩週前</b>透過<b>官方 LINE</b> 告知我們，以便安排上課人數，感謝您的配合！
       </div>
       <div class="line-card">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https%3A%2F%2Flin.ee%2FvPda2yX" alt="皇家樂活官方 LINE QR code">
@@ -1083,6 +1212,29 @@
 </div>
 
 <script>
+// ====== 一打開連結一律停在最上方（除非網址自己帶了 #signup 這類錨點）======
+(function () {
+  // 關掉瀏覽器「記住上次捲動位置」的行為
+  if ("scrollRestoration" in history) {
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+  }
+
+  function toTop() {
+    if (window.location.hash) return; // 使用者是點「立即報名」之類的連結進來的，就尊重錨點
+    var html = document.documentElement;
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto"; // 避免平滑捲動看起來像「自己滑下去又滑上來」
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  }
+
+  toTop();
+  document.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", toTop);
+  // 從上一頁「返回」回來時（瀏覽器快取頁面）也回到最上方
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) toTop(); });
+})();
+
 // ====== 首頁影片主視覺：載入失敗或「減少動態」時改顯示封面圖 ======
 (function () {
   var video = document.getElementById("hero-video");
@@ -1126,63 +1278,7 @@ var PRICES = {
   "單堂課程體驗":      { "全民運動補助方案": 250,  "會員優惠價": 250,  orig: "" }
 };
 
-function $(id) { return document.getElementById(id); }
-
-function currentIdentity() {
-  var r = document.querySelector('input[name="identity"]:checked');
-  return r ? r.value : "全民運動補助方案";
-}
-function currentPlan() {
-  var r = document.querySelector('input[name="plan"]:checked');
-  return r ? r.value : "";
-}
-
-// 依身分別重繪方案清單（保留已選的方案）
-function renderPlans() {
-  var identity = currentIdentity();
-  var selected = currentPlan();
-  var html = "";
-  Object.keys(PRICES).forEach(function (plan) {
-    var p = PRICES[plan];
-    html += '<label class="plan-item">' +
-      '<input type="radio" name="plan" value="' + plan + '"' + (plan === selected ? " checked" : "") + '>' +
-      '<div class="plan-box"><span class="plan-name">' + plan +
-      (p.orig ? '<span class="plan-orig">' + p.orig + '</span>' : "") +
-      '</span><span class="plan-price">' + p[identity].toLocaleString() + '元</span></div></label>';
-  });
-  $("plan-list").innerHTML = html;
-  var inputs = document.querySelectorAll('input[name="plan"]');
-  for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener("change", updateAmount);
-
-  // 依身分別顯示提示標題，並讓價格跳一下（讓「浮起來／消掉」看得清楚）
-  var hint = $("plan-hint");
-  if (identity === "會員優惠價") {
-    hint.className = "plan-hint member";
-    hint.textContent = "👑 目前顯示【會員優惠價】";
-  } else {
-    hint.className = "plan-hint";
-    hint.textContent = "🏷️ 目前顯示【全民運動補助方案】";
-  }
-  var prices = document.querySelectorAll('.plan-price');
-  for (var j = 0; j < prices.length; j++) {
-    prices[j].classList.remove("flash");
-    void prices[j].offsetWidth; // 重新觸發動畫
-    prices[j].classList.add("flash");
-  }
-  updateAmount();
-}
-
-function updateAmount() {
-  var plan = currentPlan();
-  if (!plan) { $("amount-display").textContent = "請先選擇方案"; return; }
-  $("amount-display").textContent = "NT$ " + PRICES[plan][currentIdentity()].toLocaleString();
-}
-
-var identityInputs = document.querySelectorAll('input[name="identity"]');
-for (var i = 0; i < identityInputs.length; i++) identityInputs[i].addEventListener("change", renderPlans);
-renderPlans();
-
-// ====== 課程表 ======
+// ====== 課程表（同時給「課程表」區塊和報名時選課用）======
 // 皇家多元活動中心主課表：[日期, 週, 時間, 課程, 地點]
 var SCHEDULE_MAIN = [
   ["8/02","週日","14:30–16:00","核心伸展入門訓練","皇家多元活動中心"],
@@ -1220,6 +1316,188 @@ var SCHEDULE_PC = [
   ["12/13","週日","14:30–16:00","繩梯敏捷核心協調訓練","邱進榮教練"]
 ];
 
+// 每個方案要從哪一份課表挑課、要挑幾堂
+// source：main = 皇家多元活動中心課表；pc = 澎澄運動班課表（兩份分開，不會混在一起）
+// pick：數字 = 要自己挑幾堂；"all" = 方案已含整份課表，不用挑
+var PLAN_COURSES = {
+  "24堂完整班":        { source: "main", pick: "all" },
+  "12堂精選班":        { source: "main", pick: 12 },
+  "6堂體驗班":         { source: "main", pick: 6 },
+  "澎澄運動班（5堂+1）": { source: "pc",   pick: "all" },
+  "單堂課程體驗":      { source: "main", pick: 1 }
+};
+
+function $(id) { return document.getElementById(id); }
+
+function currentIdentity() {
+  var r = document.querySelector('input[name="identity"]:checked');
+  return r ? r.value : "全民運動補助方案";
+}
+function currentPlan() {
+  var r = document.querySelector('input[name="plan"]:checked');
+  return r ? r.value : "";
+}
+
+// 依身分別重繪方案清單（保留已選的方案）
+function renderPlans() {
+  var identity = currentIdentity();
+  var selected = currentPlan();
+  var html = "";
+  Object.keys(PRICES).forEach(function (plan) {
+    var p = PRICES[plan];
+    html += '<label class="plan-item">' +
+      '<input type="radio" name="plan" value="' + plan + '"' + (plan === selected ? " checked" : "") + '>' +
+      '<div class="plan-box"><span class="plan-name">' + plan +
+      (p.orig ? '<span class="plan-orig">' + p.orig + '</span>' : "") +
+      '</span><span class="plan-price">' + p[identity].toLocaleString() + '元</span></div></label>';
+  });
+  $("plan-list").innerHTML = html;
+  var inputs = document.querySelectorAll('input[name="plan"]');
+  for (var i = 0; i < inputs.length; i++) inputs[i].addEventListener("change", onPlanChange);
+
+  // 依身分別顯示提示標題，並讓價格跳一下（讓「浮起來／消掉」看得清楚）
+  var hint = $("plan-hint");
+  if (identity === "會員優惠價") {
+    hint.className = "plan-hint member";
+    hint.textContent = "👑 目前顯示【會員優惠價】";
+  } else {
+    hint.className = "plan-hint";
+    hint.textContent = "🏷️ 目前顯示【全民運動補助方案】";
+  }
+  var prices = document.querySelectorAll('.plan-price');
+  for (var j = 0; j < prices.length; j++) {
+    prices[j].classList.remove("flash");
+    void prices[j].offsetWidth; // 重新觸發動畫
+    prices[j].classList.add("flash");
+  }
+  updateAmount();
+  renderCourses();
+}
+
+// 換方案：金額要重算，能選的課程清單也要跟著換（不同方案的課表是分開的）
+function onPlanChange() {
+  updateAmount();
+  renderCourses();
+}
+
+function updateAmount() {
+  var plan = currentPlan();
+  if (!plan) { $("amount-display").textContent = "請先選擇方案"; return; }
+  $("amount-display").textContent = "NT$ " + PRICES[plan][currentIdentity()].toLocaleString();
+}
+
+// ====== 選擇上課日期 ======
+var coursePlan = "";          // 目前清單是為了哪個方案畫的
+var courseSelected = [];      // 目前勾選的日期（例：["8/02","8/23"]）
+
+function courseRowsOf(plan) {
+  var rule = PLAN_COURSES[plan];
+  if (!rule) return [];
+  return rule.source === "pc" ? SCHEDULE_PC : SCHEDULE_MAIN;
+}
+
+function renderCourses() {
+  var field = $("course-field");
+  var list = $("course-list");
+  var hint = $("course-hint");
+  var plan = currentPlan();
+  var rule = PLAN_COURSES[plan];
+
+  if (!rule) { field.style.display = "none"; coursePlan = ""; courseSelected = []; return; }
+  field.style.display = "";
+
+  var rows = courseRowsOf(plan);
+  var fixed = rule.pick === "all";
+  var isPC = rule.source === "pc";
+
+  // 換了方案就把先前的勾選清掉（兩份課表不共用）
+  if (plan !== coursePlan) {
+    coursePlan = plan;
+    courseSelected = fixed ? rows.map(function (r) { return r[0]; }) : [];
+  }
+  if (fixed) courseSelected = rows.map(function (r) { return r[0]; });
+
+  var full = !fixed && courseSelected.length >= rule.pick;
+
+  var html = "";
+  rows.forEach(function (r) {
+    var date = r[0];
+    var checked = courseSelected.indexOf(date) !== -1;
+    var disabled = fixed || (full && !checked);
+    html += '<label class="course-item">' +
+      '<input type="checkbox" name="course" value="' + date + '"' +
+      (checked ? " checked" : "") + (disabled ? " disabled" : "") + '>' +
+      '<div class="course-box">' +
+        '<span class="course-check">✔</span>' +
+        '<span class="course-date">' + date + '<span class="course-wk">' + r[1] + '</span></span>' +
+        '<span class="course-main">' +
+          '<span class="course-name">' + r[3] + '</span>' +
+          '<span class="course-time">' + r[2] + '</span>' +
+        '</span>' +
+      '</div></label>';
+  });
+  list.innerHTML = html;
+  list.className = "course-list" + (fixed ? " fixed" : "") + (isPC ? " pc" : "");
+
+  if (!fixed) {
+    var boxes = list.querySelectorAll('input[name="course"]');
+    for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener("change", onCourseToggle);
+  }
+
+  updateCourseHint();
+}
+
+// 勾選／取消時只更新狀態，不整份重畫（重畫會讓清單捲軸跳回最上面）
+function onCourseToggle(ev) {
+  var date = ev.target.value;
+  courseSelected = courseSelected.filter(function (d) { return d !== date; });
+  if (ev.target.checked) courseSelected.push(date);
+  updateCourseHint();
+}
+
+function updateCourseHint() {
+  var plan = currentPlan();
+  var rule = PLAN_COURSES[plan];
+  if (!rule) return;
+
+  var hint = $("course-hint");
+  var rows = courseRowsOf(plan);
+
+  if (rule.pick === "all") {
+    hint.className = "course-hint" + (rule.source === "pc" ? " pc" : "");
+    hint.textContent = (rule.source === "pc" ? "🏅 澎澄運動班" : "📘 此方案") +
+      "已包含以下 " + rows.length + " 堂課，不需另外挑選";
+    return;
+  }
+
+  var full = courseSelected.length >= rule.pick;
+
+  // 選滿了就把還沒勾的鎖起來，避免超選
+  var boxes = $("course-list").querySelectorAll('input[name="course"]');
+  for (var i = 0; i < boxes.length; i++) boxes[i].disabled = full && !boxes[i].checked;
+
+  if (full) {
+    hint.className = "course-hint full";
+    hint.textContent = "✅ 已選滿 " + rule.pick + " 堂！要換別堂請先取消已選的日期";
+  } else {
+    hint.className = "course-hint";
+    hint.textContent = "🗓️ 請選 " + rule.pick + " 堂（已選 " + courseSelected.length + " / " + rule.pick + " 堂）";
+  }
+}
+
+// 依課表順序整理已選日期（送出、回顯都用這份）
+function selectedCoursesInOrder() {
+  var rows = courseRowsOf(currentPlan());
+  return rows
+    .map(function (r) { return r[0]; })
+    .filter(function (d) { return courseSelected.indexOf(d) !== -1; });
+}
+
+var identityInputs = document.querySelectorAll('input[name="identity"]');
+for (var i = 0; i < identityInputs.length; i++) identityInputs[i].addEventListener("change", renderPlans);
+renderPlans();
+
+// ====== 課程表區塊（資料在最上方的 SCHEDULE_MAIN / SCHEDULE_PC）======
 function renderSchedule(id, rows, highlightPC) {
   var el = $(id);
   if (!el) return;
@@ -1298,6 +1576,14 @@ $("signup-form").addEventListener("submit", function (ev) {
   if (!phone || phone.replace(/\D/g, "").length < 8) { msg.textContent = "請填寫正確的聯絡電話"; $("f-phone").focus(); return; }
   if (!plan) { msg.textContent = "請選擇報名方案"; return; }
 
+  var rule = PLAN_COURSES[plan];
+  var courses = selectedCoursesInOrder();
+  if (rule && rule.pick !== "all" && courses.length !== rule.pick) {
+    msg.textContent = "請選滿 " + rule.pick + " 堂上課日期（目前選了 " + courses.length + " 堂）";
+    $("course-field").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
   var btn = $("btn-submit");
   btn.disabled = true;
   btn.textContent = "送出中…";
@@ -1308,12 +1594,13 @@ $("signup-form").addEventListener("submit", function (ev) {
     phone: phone,
     identity: currentIdentity(),
     plan: plan,
+    courses: courses.join(","),
     note: $("f-note").value.trim()
   }, function (data) {
     btn.disabled = false;
     btn.textContent = "送出報名";
     if (data.status === "success") {
-      showSuccess(name, phone, plan, data.price, data.duplicate);
+      showSuccess(name, phone, plan, courses, data.price, data.duplicate);
     } else if (data.status === "closed") {
       applyStatus({ registrationStatus: "已截止" });
     } else {
@@ -1326,12 +1613,13 @@ $("signup-form").addEventListener("submit", function (ev) {
   });
 });
 
-function showSuccess(name, phone, plan, price, duplicate) {
+function showSuccess(name, phone, plan, courses, price, duplicate) {
   var rows = [
     ["姓名", name],
     ["聯絡電話", phone],
     ["身分別", currentIdentity()],
     ["報名方案", plan],
+    ["上課日期", courses.length ? "共 " + courses.length + " 堂<br>" + courses.join("、") : "—"],
     ["應繳金額", "NT$ " + Number(price).toLocaleString()]
   ];
   var html = "";
@@ -1347,6 +1635,8 @@ function showSuccess(name, phone, plan, price, duplicate) {
 
 $("btn-again").addEventListener("click", function () {
   $("signup-form").reset();
+  coursePlan = "";        // 清掉上一筆選的課程，重新挑
+  courseSelected = [];
   renderPlans();
   $("success-view").style.display = "none";
   $("form-view").style.display = "";
@@ -1366,7 +1656,8 @@ var DEFAULT_FAQ = [
   { q: "上課時間是什麼時候？", a: "每週三晚上 19:30–21:00、每週日下午 14:30–16:00，報名時可以選擇您方便的時段喔！" },
   { q: "沒有運動經驗可以參加嗎？", a: "當然可以！課程由專業教練帶領，會依每個人的體能狀況調整強度，新手和長輩都能安心參加。" },
   { q: "費用怎麼繳？", a: "報名成功後，畫面會顯示轉帳資訊（郵局代號、戶名、帳號），依指示轉帳即可，我們會另行確認收款。" },
-  { q: "可以先體驗一堂再決定嗎？", a: "可以！單堂課程體驗價只要 $250，歡迎先來體驗看看再報名完整課程。" }
+  { q: "可以先體驗一堂再決定嗎？", a: "可以！單堂課程體驗價只要 $250，歡迎先來體驗看看再報名完整課程。" },
+  { q: "報名後可以更動或取消課程嗎？", a: "可以，請於該堂課開始兩週前透過官方 LINE 告知我們，以便我們安排上課人數。" }
 ];
 
 function renderFaq(items) {
