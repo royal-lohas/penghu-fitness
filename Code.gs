@@ -118,26 +118,22 @@ function onOpen() {
 // 會用「插入空白欄」的方式加，既有報名資料會整欄跟著移動，不會錯格
 function updateRegistrationHeaders() {
   const sheet = getSs_().getSheetByName(SHEETS.registrations);
-  const headers = getHeaders_(sheet);
-  const added = [];
+  const before = getHeaders_(sheet);
 
-  REGISTRATION_HEADERS.forEach(function (target, i) {
-    if (headers.indexOf(target) !== -1) return; // 已經有這欄就不動
-    sheet.insertColumnBefore(i + 1);
-    sheet.getRange(1, i + 1).setValue(target);
-    headers.splice(i, 0, target);
-    added.push(target);
-  });
-
-  sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length).setValues([REGISTRATION_HEADERS]);
-  sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length)
-    .setFontWeight("bold").setBackground("#1F7A70").setFontColor("#ffffff");
+  ensureRegistrationColumns_(sheet);
   sheet.autoResizeColumns(1, REGISTRATION_HEADERS.length);
 
+  const added = REGISTRATION_HEADERS.filter(function (h) { return before.indexOf(h) === -1; });
   const message = added.length
     ? "已新增欄位：" + added.join("、") + "（既有資料已整欄對齊，沒有錯格）"
     : "欄位已是最新，沒有需要新增的。";
-  SpreadsheetApp.getActive().toast(message, "完成", 6);
+
+  // 獨立式腳本沒有綁定試算表，toast 會失敗；用 log 當備援，訊息才不會不見
+  try {
+    SpreadsheetApp.getActive().toast(message, "完成", 6);
+  } catch (e) {
+    Logger.log(message);
+  }
 }
 
 function rebuildRegistrationSheet() {
@@ -311,7 +307,7 @@ function submitRegistration_(params) {
   const price = PRICES[plan][identity];
 
   const sheet = getSs_().getSheetByName(SHEETS.registrations);
-  const headers = getHeaders_(sheet);
+  const headers = ensureRegistrationColumns_(sheet); // 欄位缺了會自動補，資料才不會被丟掉
 
   // 同姓名 + 同電話 + 同方案 視為重複報名（仍會記錄，前台會提醒）
   const colName = headers.indexOf("姓名");
@@ -385,6 +381,35 @@ function getHeaders_(sheet) {
 
   // 表頭壞掉或還沒建立時，退回用程式裡的預設欄位順序，避免資料寫錯格
   return headers.indexOf("姓名") === -1 ? REGISTRATION_HEADERS.slice() : headers;
+}
+
+// 確保試算表有程式需要的每一個欄位；缺的就自動補上。
+// 沒有這道保險的話，試算表少一欄（例如忘了補「選擇課程」），
+// 那一欄的資料會被無聲丟掉——學員明明選了課，後台卻看不到。
+function ensureRegistrationColumns_(sheet) {
+  const headers = getHeaders_(sheet);
+  let changed = false;
+
+  REGISTRATION_HEADERS.forEach(function (target, i) {
+    if (headers.indexOf(target) !== -1) return; // 已經有這欄就不動
+
+    const pos = i + 1;
+    if (pos > sheet.getMaxColumns()) {
+      sheet.insertColumnAfter(sheet.getMaxColumns()); // 補在最後面
+    } else {
+      sheet.insertColumnBefore(pos); // 插在正確位置，既有資料整欄跟著移動，不會錯格
+    }
+    sheet.getRange(1, pos).setValue(target);
+    headers.splice(i, 0, target);
+    changed = true;
+  });
+
+  if (changed) {
+    sheet.getRange(1, 1, 1, REGISTRATION_HEADERS.length)
+      .setFontWeight("bold").setBackground("#1F7A70").setFontColor("#ffffff");
+  }
+
+  return headers;
 }
 
 // 依「表頭名稱」對位寫入：欄位順序被調整、或舊表還缺欄位，都不會把資料寫錯格
