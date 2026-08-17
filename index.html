@@ -196,6 +196,20 @@
     color: var(--gray);
     text-decoration: line-through;
   }
+  /* 已額滿的價目列 */
+  .price-card li.sold { opacity: .6; }
+  .price-card li.sold .p { color: var(--gray) !important; text-decoration: line-through; font-size: 20px; }
+  .price-card li.sold .li-sold {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--gray);
+    border-radius: 5px;
+    padding: 1px 7px;
+    vertical-align: middle;
+  }
 
   .cta-row { text-align: center; margin: 20px 0 6px; }
   .btn-cta {
@@ -314,6 +328,28 @@
   .plan-name { font-weight: 900; font-size: 20px; }
   .plan-orig { font-size: 14px; color: var(--gray); text-decoration: line-through; font-weight: 400; display: block; }
   .plan-price { font-weight: 900; font-size: 24px; color: var(--red); white-space: nowrap; }
+
+  /* 已額滿的方案：灰化、不可點 */
+  .plan-item.sold-out .plan-box {
+    cursor: not-allowed;
+    background: #F1F1F1;
+    border-color: #DcDcDc;
+    border-style: dashed;
+    opacity: .72;
+  }
+  .plan-item.sold-out .plan-name { color: var(--gray); }
+  .plan-item.sold-out .plan-price { color: var(--gray); font-size: 20px; }
+  .sold-badge {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--gray);
+    border-radius: 6px;
+    padding: 2px 8px;
+    vertical-align: middle;
+  }
 
   /* 「會員優惠價」限協會會員的提醒 */
   .member-only-note {
@@ -1119,19 +1155,19 @@
       <div class="price-card general">
         <div class="card-head">全民運動補助方案</div>
         <ul>
-          <li><span>24堂完整班<span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
+          <li class="sold"><span>24堂完整班<span class="li-sold">已額滿</span><span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
           <li><span>12堂精選班<span class="orig">原價 $3,000</span></span><span class="p">2,000元</span></li>
           <li><span>6堂體驗班<span class="orig">原價 $1,500</span></span><span class="p">1,100元</span></li>
-          <li><span>澎澄運動班（5堂+1）<span class="orig">單堂體驗價 $450</span></span><span class="p">1,500元</span></li>
+          <li class="sold"><span>澎澄運動班（5堂+1）<span class="li-sold">已額滿</span><span class="orig">單堂體驗價 $450</span></span><span class="p">1,500元</span></li>
         </ul>
       </div>
       <div class="price-card member">
         <div class="card-head">👑 會員優惠價<span class="head-sub">協會會員專屬</span></div>
         <ul>
-          <li><span>24堂完整班</span><span class="p">3,400元</span></li>
+          <li class="sold"><span>24堂完整班<span class="li-sold">已額滿</span></span><span class="p">3,400元</span></li>
           <li><span>12堂精選班</span><span class="p">1,900元</span></li>
           <li><span>6堂體驗班</span><span class="p">1,050元</span></li>
-          <li><span>澎澄運動班（5堂+1）</span><span class="p">1,400元</span></li>
+          <li class="sold"><span>澎澄運動班（5堂+1）<span class="li-sold">已額滿</span></span><span class="p">1,400元</span></li>
         </ul>
       </div>
     </div>
@@ -1358,6 +1394,9 @@ var PRICES = {
   "單堂課程體驗":      { "全民運動補助方案": 250,  "會員優惠價": 250,  orig: "" }
 };
 
+// 已額滿的方案（仍顯示於清單，但不可選）
+var SOLD_OUT = ["24堂完整班", "澎澄運動班（5堂+1）"];
+
 // ====== 課程表（同時給「課程表」區塊和報名時選課用）======
 // 皇家多元活動中心主課表：[日期, 週, 時間, 課程, 地點]
 var SCHEDULE_MAIN = [
@@ -1425,11 +1464,13 @@ function renderPlans() {
   var html = "";
   Object.keys(PRICES).forEach(function (plan) {
     var p = PRICES[plan];
-    html += '<label class="plan-item">' +
-      '<input type="radio" name="plan" value="' + plan + '"' + (plan === selected ? " checked" : "") + '>' +
+    var isSold = SOLD_OUT.indexOf(plan) !== -1;
+    html += '<label class="plan-item' + (isSold ? ' sold-out' : '') + '">' +
+      '<input type="radio" name="plan" value="' + plan + '"' + (isSold ? ' disabled' : '') + (plan === selected && !isSold ? " checked" : "") + '>' +
       '<div class="plan-box"><span class="plan-name">' + plan +
+      (isSold ? '<span class="sold-badge">已額滿</span>' : '') +
       (p.orig ? '<span class="plan-orig">' + p.orig + '</span>' : "") +
-      '</span><span class="plan-price">' + p[identity].toLocaleString() + '元</span></div></label>';
+      '</span><span class="plan-price">' + (isSold ? '—' : p[identity].toLocaleString() + '元') + '</span></div></label>';
   });
   $("plan-list").innerHTML = html;
   var inputs = document.querySelectorAll('input[name="plan"]');
