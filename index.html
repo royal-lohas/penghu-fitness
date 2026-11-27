@@ -152,6 +152,19 @@
   .trial-price b { color: var(--red); font-size: 28px; }
 
   /* ===== 價目卡 ===== */
+  .price-single {
+    max-width: 420px;
+    margin: 26px auto 10px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border-top: 10px solid var(--teal);
+    box-shadow: 0 4px 14px rgba(46, 58, 56, .08);
+    padding: 24px 20px 26px;
+    text-align: center;
+  }
+  .price-single .ps-name { font-size: 28px; font-weight: 900; color: var(--teal); letter-spacing: 2px; }
+  .price-single .ps-price { margin-top: 6px; font-size: 56px; font-weight: 900; color: var(--red); line-height: 1.1; }
+  .price-single .ps-price span { font-size: 26px; margin-left: 4px; }
   .price-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1149,27 +1162,9 @@
   <!-- 課程費用（緊接在報名表單前） -->
   <div class="block">
     <h2 class="block-title">課程費用</h2>
-    <div class="trial-price">單堂課程體驗價 <b>$250</b></div>
-
-    <div class="price-cards">
-      <div class="price-card general">
-        <div class="card-head">全民運動補助方案</div>
-        <ul>
-          <li class="sold"><span>24堂完整班<span class="li-sold">已額滿</span><span class="orig">原價 $6,000</span></span><span class="p">3,600元</span></li>
-          <li><span>12堂精選班<span class="orig">原價 $3,000</span></span><span class="p">2,000元</span></li>
-          <li><span>6堂體驗班<span class="orig">原價 $1,500</span></span><span class="p">1,100元</span></li>
-          <li class="sold"><span>澎澄運動班（5堂+1）<span class="li-sold">已額滿</span><span class="orig">單堂體驗價 $450</span></span><span class="p">1,500元</span></li>
-        </ul>
-      </div>
-      <div class="price-card member">
-        <div class="card-head">👑 會員優惠價<span class="head-sub">協會會員專屬</span></div>
-        <ul>
-          <li class="sold"><span>24堂完整班<span class="li-sold">已額滿</span></span><span class="p">3,400元</span></li>
-          <li><span>12堂精選班</span><span class="p">1,900元</span></li>
-          <li><span>6堂體驗班</span><span class="p">1,050元</span></li>
-          <li class="sold"><span>澎澄運動班（5堂+1）<span class="li-sold">已額滿</span></span><span class="p">1,400元</span></li>
-        </ul>
-      </div>
+    <div class="price-single">
+      <div class="ps-name">24堂課程</div>
+      <div class="ps-price">1,450<span>元</span></div>
     </div>
 
     <div class="cta-row"><a class="btn-cta" href="#signup">立即報名</a></div>
