@@ -1173,7 +1173,7 @@
   <!-- 報名表單 -->
   <div id="signup">
     <h2 class="section-title">線上報名</h2>
-    <span class="status-badge" id="status-badge">🟢 開放報名中</span>
+    <span class="status-badge closed" id="status-badge">🔴 報名已截止</span>
 
     <div class="card" id="form-view">
       <form id="signup-form" novalidate>
@@ -1382,15 +1382,11 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmA0X0XzFIYclj
 
 // 價目表（顯示用；實際入帳金額以後端為準）
 var PRICES = {
-  "24堂完整班":        { "全民運動補助方案": 3600, "會員優惠價": 3400, orig: "原價 $6,000" },
-  "12堂精選班":        { "全民運動補助方案": 2000, "會員優惠價": 1900, orig: "原價 $3,000" },
-  "6堂體驗班":         { "全民運動補助方案": 1100, "會員優惠價": 1050, orig: "原價 $1,500" },
-  "澎澄運動班（5堂+1）": { "全民運動補助方案": 1500, "會員優惠價": 1400, orig: "單堂體驗價 $450" },
-  "單堂課程體驗":      { "全民運動補助方案": 250,  "會員優惠價": 250,  orig: "" }
+  "24堂課程": { "全民運動補助方案": 1450, "會員優惠價": 1450, orig: "" }
 };
 
 // 已額滿的方案（仍顯示於清單，但不可選）
-var SOLD_OUT = ["24堂完整班", "澎澄運動班（5堂+1）"];
+var SOLD_OUT = [];
 
 // ====== 課程表（同時給「課程表」區塊和報名時選課用）======
 // 皇家多元活動中心主課表：[日期, 週, 時間, 課程, 地點]
@@ -1434,11 +1430,7 @@ var SCHEDULE_PC = [
 // source：main = 皇家多元活動中心課表；pc = 澎澄運動班課表（兩份分開，不會混在一起）
 // pick：數字 = 要自己挑幾堂；"all" = 方案已含整份課表，不用挑
 var PLAN_COURSES = {
-  "24堂完整班":        { source: "main", pick: "all" },
-  "12堂精選班":        { source: "main", pick: 12 },
-  "6堂體驗班":         { source: "main", pick: 6 },
-  "澎澄運動班（5堂+1）": { source: "pc",   pick: "all" },
-  "單堂課程體驗":      { source: "main", pick: 1 }
+  "24堂課程": { source: "main", pick: "all" }
 };
 
 function $(id) { return document.getElementById(id); }
@@ -1672,11 +1664,8 @@ function applyStatus(activity) {
   }
 }
 
-if (GOOGLE_SCRIPT_URL) {
-  jsonp({ action: "status" }, function (data) {
-    if (data && data.status === "success" && data.activity) applyStatus(data.activity);
-  }, function () { /* 讀不到狀態就先照預設顯示 */ });
-}
+// 報名已截止（前台直接關閉，不看試算表的開關）
+applyStatus({ registrationStatus: "已截止" });
 
 // ====== 送出報名 ======
 $("signup-form").addEventListener("submit", function (ev) {
