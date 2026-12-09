@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澎湖肌力動起來 第五梯次</title>
+<meta name="claude:search" content="運動班招生網頁草稿：2027 健康增肌多元運動班第五梯次，列出課程日期與主題、上課地點、方案價格，並有分五步的線上報名表：選方案、基本資料、緊急聯絡人、健康聲明、確認送出，即時計算應繳金額。版面沿用海報的紫、粉、螢光黃配色與跑道弧線，像一張可以報名的招生海報。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 社區運動班招生：熱情但清楚，長輩也讀得懂
+   IDEA 協會這次的招生海報本身：跑道弧線、紫粉黃三色、粗黑大字
+   PICTURE 首屏右側的三色跑道弧線，與主標同框
+   COLOUR 白底、紫 #5B2EF0 主色、粉 #F26BD9 輔色、螢光黃 #DCF24B 襯底、炭灰方案卡
+   TYPE Noto Sans TC 900 標題 + 400/500 內文
+   LAYOUT 桌機：主標左、弧線右，資訊列橫跨；手機：主標、弧線、資訊列依序堆疊 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15121f);--ink:light-dark(#1d1b22,#f2f0f7);--sub:light-dark(#55515e,#b9b4c6);--violet:light-dark(#5B2EF0,#8f73ff);--pink:#F26BD9;--lime:#DCF24B;--card:light-dark(#3f3f45,#26232f);--line:light-dark(#d9d4ea,#3a3550);--panel:light-dark(#f6f3ff,#1e1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:transparent;color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--violet)}
+h1,h2,h3,.tag,.facts strong,.rows .t,summary,.lbl,.seg label,.notes b{word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd{line-break:strict;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:900;margin:0 0 20px;letter-spacing:-.01em}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(60vmax 50vmax at 100% 0%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 70%),radial-gradient(55vmax 45vmax at 0% 35%,color-mix(in srgb,var(--violet) 12%,transparent),transparent 70%),radial-gradient(60vmax 50vmax at 80% 100%,color-mix(in srgb,var(--lime) 22%,transparent),transparent 70%),var(--bg)}
+.sky i{position:absolute;bottom:-160px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 22%),radial-gradient(circle,color-mix(in srgb,var(--c) 6%,transparent) 55%,color-mix(in srgb,var(--c) 18%,transparent) 70%,transparent 72%);opacity:.35}
+@media(prefers-reduced-motion:no-preference){.sky i{animation:rise var(--t) linear infinite;animation-delay:var(--d)}@keyframes rise{from{transform:translate(0,0)}50%{transform:translate(24px,-60vh)}to{transform:translate(-12px,-125vh)}}}
+@media(prefers-reduced-motion:reduce){.sky i{bottom:auto;top:var(--y)}}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nav b{font-size:15px;margin-right:auto}
+.nav a{font-size:15px;text-decoration:none;color:var(--ink);padding:8px 4px}
+.nav .go{background:var(--violet);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.ttl{margin:0;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.ttl .a{display:block;color:var(--violet);font-size:clamp(52px,9vw,112px)}
+.ttl .b{display:block;font-size:clamp(60px,10.5vw,132px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.tag{border:3px solid var(--violet);border-radius:999px;padding:4px 18px;font-size:20px;font-weight:700}
+.tag.p{background:var(--pink);border-color:var(--pink);color:#fff;border-radius:12px}
+.tag.y{border:0;color:var(--violet);font-size:26px;font-weight:900;padding:0 4px}
+.art{aspect-ratio:1/1;max-height:460px;width:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0;margin-top:28px;border-top:4px solid var(--lime);border-bottom:4px solid var(--lime)}
+.facts div{padding:16px 18px 14px 0}
+.facts small{display:block;font-size:14px;color:var(--sub)}
+.facts strong{font-size:21px;line-height:1.35}
+.cta{display:inline-block;margin-top:22px;background:var(--violet);color:#fff;text-decoration:none;font-weight:900;font-size:20px;border-radius:999px;padding:12px 32px;box-shadow:0 0 0 5px var(--lime)}
+.tbd{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;color:#7a0f66;background:#ffe3f8;border:1.5px dashed var(--pink);border-radius:6px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.sched{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.rows{list-style:none;margin:0;padding:0;border:3px solid var(--violet);border-radius:14px;overflow:hidden}
+.rows li{display:grid;grid-template-columns:7.2em minmax(0,1fr);border-top:2px solid var(--violet)}
+.rows li:first-child{border-top:0}
+.rows .d{font-weight:900;font-size:22px;padding:14px 12px;border-right:2px solid var(--violet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows .d span{font-size:15px;font-weight:500;color:var(--sub);margin-left:4px}
+.rows .t{padding:14px 16px;font-weight:700;font-size:18px;align-self:center}
+.nt{display:block;font-size:14px;font-weight:500;color:var(--violet)}
+.rows li.k .d,.rows li.k .t{background:var(--panel);color:var(--sub);font-weight:500}
+.side{background:var(--panel);border-radius:14px;padding:22px}
+.side h3{margin:0 0 6px;font-size:20px}
+.side p{margin:0 0 14px}
+.price{background:var(--card);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.price h2{color:var(--lime);margin-bottom:8px}
+.big{font-size:clamp(44px,7vw,72px);font-weight:900;line-height:1;white-space:nowrap}
+.big small{font-size:22px;color:var(--pink);margin-left:8px}
+.price ul{margin:14px 0 0;padding-left:1.2em}
+.price li{margin:4px 0}
+.mem{margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.08)}
+.opt{border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:20px}
+.opt .big{font-size:44px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,40px);align-items:start}
+form{display:grid;gap:18px}
+label,.lbl{display:block;font-weight:700;margin-bottom:6px}
+.req{color:#d4127a;margin-left:2px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:18px;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible,.ch input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg label{display:flex;align-items:center;gap:8px;font-weight:500;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin:0;min-height:46px;cursor:pointer}
+.seg label:has(input:checked){border-color:var(--violet);background:var(--panel)}
+.seg input{width:20px;height:20px;accent-color:var(--violet)}
+.bd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.dates label{font-weight:500;font-size:15px}
+.dates.off{opacity:.55;pointer-events:none}
+.hint{font-size:14px;color:var(--sub);margin:4px 0 0}
+button{font:inherit;font-weight:900;font-size:19px;background:var(--violet);color:#fff;border:0;border-radius:999px;padding:13px 28px;min-height:48px;cursor:pointer}
+.sum{position:sticky;top:84px;background:var(--panel);border:3px solid var(--violet);border-radius:18px;padding:22px}
+.sum .amt{font-size:48px;font-weight:900;color:var(--violet);line-height:1.1;white-space:nowrap}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:14px 0 0;font-size:15px}
+.sum dt{color:var(--sub)}
+.sum dd{margin:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:18px}
+legend{font-size:22px;font-weight:900;margin-bottom:14px;padding:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:s}
+.steps li{counter-increment:s;font-size:14px;text-align:center;border-top:6px solid var(--line);padding-top:6px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.steps li::before{content:counter(s) " ";font-weight:900}
+.steps li.on{border-color:var(--violet);color:var(--ink);font-weight:700}
+.steps li.ok{border-color:var(--pink)}
+.ck{display:flex;gap:12px;align-items:flex-start;font-weight:500;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;margin:0}
+.ck:has(input:checked){border-color:var(--violet);background:var(--panel)}
+.ck input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--violet)}
+.nav2{display:flex;gap:12px;flex-wrap:wrap}
+.nav2 button{flex:1 1 9em;min-height:56px;font-size:20px}
+.nav2 .back{background:transparent;color:var(--violet);border:3px solid var(--violet)}
+.nav2 .back[hidden],.nav2 button[hidden]{display:none}
+.rev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;background:var(--panel);border-radius:12px;padding:16px;margin:0}
+.rev dt{color:var(--sub)}.rev dd{margin:0;font-weight:700}
+.acct{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px;margin:10px 0;padding:14px;border-radius:12px;background:var(--bg);border:2px solid var(--violet)}
+.acct small{display:block;font-size:13px;color:var(--sub)}
+.acct b{font-size:18px;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ok .acct{background:#fff;color:#1d1b22}
+.ok .acct small{color:#555}
+.cp{font-size:17px;min-height:48px;padding:10px 22px}
+.ok{background:var(--lime);color:#1d1b22;border-radius:18px;padding:24px}
+.ok h3{margin:0 0 8px;font-size:24px}.ok .hint{color:#3a3a3a}
+@media(prefers-reduced-motion:no-preference){fieldset:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}}
+.done{display:none;margin-top:16px;padding:14px;border-radius:12px;background:var(--lime);color:#1d1b22;font-size:15px}
+.done.on{display:block}
+.err{color:#d4127a;font-size:14px;font-weight:700;min-height:1.2em;margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.notes li{border-left:5px solid var(--lime);padding:6px 0 6px 14px}
+.notes b{display:block}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0}
+footer{background:var(--violet);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{margin:0}
+.draft{background:#fff7c2;color:#4a3b00;font-size:14px;text-align:center;padding:8px 16px}
+@media(max-width:760px){.hero .wrap,.sched,.price,.form{grid-template-columns:minmax(0,1fr)}.art{max-height:240px;order:2}.sum{position:static}.nav a:not(.go){display:none}}
+@media(prefers-reduced-motion:no-preference){.art .r{stroke-dasharray:900;stroke-dashoffset:900;animation:run 1.6s ease-out forwards}.art .r2{animation-delay:.2s}.art .r3{animation-delay:.4s}@keyframes run{to{stroke-dashoffset:0}}}
+html{background:var(--bg)}
+body{background:transparent}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="draft" id="draft" hidden>預覽版：報名表還沒接上後台，送出不會存資料。</div>
+<nav class="nav"><div class="wrap"><b>澎湖縣皇家樂活健康運動協會</b><a href="#sched">課程</a><a href="#price">方案</a><a href="#faq">Q&amp;A</a><a class="go" href="#signup">立即報名</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1 class="ttl"><span class="a">澎湖肌力</span><span class="b">動起來</span></h1>
+      <div class="tags"><span class="tag y">2027</span><span class="tag">健康增肌多元運動班</span><span class="tag p">第五梯次</span></div>
+      <a class="cta" href="#signup">立即報名</a>
+    </div>
+    <svg class="art" viewBox="0 0 400 400" role="img" aria-label="三色跑道弧線">
+      <path class="r" d="M400 40 H200 A160 160 0 0 0 200 360 H400" fill="none" stroke="var(--lime)" stroke-width="44"/>
+      <path class="r r2" d="M400 100 H200 A100 100 0 0 0 200 300 H400" fill="none" stroke="var(--pink)" stroke-width="44"/>
+      <path class="r r3" d="M400 156 H200 A44 44 0 0 0 200 244 H400" fill="none" stroke="var(--violet)" stroke-width="40"/>
+    </svg>
+  </div>
+  <div class="wrap facts">
+    <div><small>上課時段</small><strong>週日 下午 2:30–3:30</strong></div>
+    <div><small>上課地點</small><strong>三號港 4 樓 極限運動教室</strong></div>
+    <div><small>課程期間</small><strong>2027/1/24 – 6/20</strong></div>
+    <div><small>名額／報名截止</small><strong>限額 35 人，2027/1/10 截止</strong></div>
+  </div>
+</header>
+
+<section class="band" id="sched">
+  <div class="wrap sched">
+    <div>
+      <h2>6 堂主題課，從核心練到伸展</h2>
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <aside class="side">
+      <h3>上課地點</h3>
+      <p>三號港 4 樓 極限運動教室<br><span class="hint">怎麼走、停車請問<a href="https://lin.ee/uEbDo3z">官方 LINE</a></span></p>
+      <h3>每堂時間</h3>
+      <p>下午 2:30–3:30，共 60 分鐘</p>
+      <h3>攜帶物品</h3>
+      <p>方便活動的衣服和鞋子、毛巾、水壺</p>
+      <h3>問題洽詢</h3>
+      <p><a href="https://lin.ee/uEbDo3z">官方 LINE</a>｜<a href="tel:0985298897">0985-298-897</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="price">
+  <div class="wrap price">
+    <div>
+      <h2>限定澎湖鄉親優惠</h2>
+      <div class="big">NT$2,000<small>／共 8 堂</small></div>
+      <p>平均每堂 250 元</p>
+      <ul>
+        <li>澎澄場次 6 堂＋加贈皇家場次 2 堂</li>
+        <li>澎澄場次每堂均附介丘咖啡特調增肌飲品乙杯</li>
+        <li>加贈內容價值 $2,000</li>
+      </ul>
+      <div class="mem">澎湖縣皇家樂活健康運動協會會員再享優惠折價 $200，<b>只要 $1,800</b></div>
+    </div>
+    <div class="opt">
+      <div class="lbl" style="color:var(--lime)">單堂課程體驗價</div>
+      <div class="big">$450</div>
+      <p>可先體驗一堂再決定，會員也是同價。<br>想體驗哪一堂，請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>。</p>
+      <p style="margin-top:18px">「澎湖鄉親」資格與其他身分的價格，請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>詢問。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signup">
+  <div class="wrap form">
+    <div>
+      <h2>線上報名</h2>
+      <form id="f" novalidate>
+        <ol class="steps" id="steps"><li>選方案</li><li>基本資料</li><li>緊急聯絡人</li><li>健康聲明</li><li>確認送出</li></ol>
+        <fieldset data-s="0"><legend>第 1 步：選方案</legend>
+          <div><span class="lbl">身分別<span class="req">*</span></span>
+            <div class="seg"><label><input type="radio" name="who" value="澎湖鄉親" checked>澎湖鄉親</label><label><input type="radio" name="who" value="協會會員">協會會員</label></div></div>
+          <div><span class="lbl">報名方案<span class="req">*</span></span>
+            <div class="seg"><label><input type="radio" name="plan" value="pack" checked>8 堂完整課程</label><label><input type="radio" name="plan" value="one">單堂體驗</label></div></div>
+          <div><span class="lbl">上課日期</span><div class="dates off" id="dates"></div><p class="hint" id="dh"></p></div>
+        </fieldset>
+        <fieldset data-s="1" hidden><legend>第 2 步：基本資料</legend>
+          <div><label for="name">姓名<span class="req">*</span></label><input id="name" type="text" autocomplete="name"></div>
+          <div><label for="phone">手機號碼<span class="req">*</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912345678"></div>
+          <div><label for="line">LINE ID（選填）</label><input id="line" type="text"></div>
+          <div><span class="lbl">性別<span class="req">*</span></span>
+            <div class="seg"><label><input type="radio" name="sex" value="男">男</label><label><input type="radio" name="sex" value="女">女</label></div></div>
+          <div><span class="lbl">生日<span class="req">*</span> <span class="hint" id="age"></span></span>
+            <div class="bd"><select id="by" aria-label="出生年"></select><select id="bm" aria-label="出生月"></select><select id="bday" aria-label="出生日"></select></div>
+            <p class="hint">用來統計年齡層，不會公開。本頁不收身分證字號。</p></div>
+        </fieldset>
+        <fieldset data-s="2" hidden><legend>第 3 步：緊急聯絡人</legend>
+          <p class="hint">上課時身體不舒服，我們會聯絡這位。</p>
+          <div><label for="ename">聯絡人姓名<span class="req">*</span></label><input id="ename" type="text"></div>
+          <div><label for="erel">關係<span class="req">*</span></label><select id="erel"><option value="">請選擇</option><option>配偶</option><option>子女</option><option>父母</option><option>兄弟姊妹</option><option>朋友</option><option>其他</option></select></div>
+          <div><label for="ephone">聯絡人電話<span class="req">*</span></label><input id="ephone" type="tel" inputmode="tel" placeholder="0912345678"></div>
+        </fieldset>
+        <fieldset data-s="3" hidden><legend>第 4 步：健康聲明</legend>
+          <label class="ck"><input type="checkbox" id="h1">我目前的身體狀況可以參加運動課程。</label>
+          <label class="ck"><input type="checkbox" id="h2">如有慢性病、近期開刀或受傷，我已先問過醫師，上課時也會告訴教練。</label>
+          <label class="ck"><input type="checkbox" id="h3">上課時若身體不舒服，我會馬上停下來並告訴教練。</label>
+          <div><label for="memo">要讓教練知道的狀況（選填）</label><textarea id="memo" placeholder="例如：膝蓋舊傷、血壓偏高"></textarea><p class="hint">只給教練參考，不會公開。不用寫病歷。</p></div>
+        </fieldset>
+        <fieldset data-s="4" hidden><legend>第 5 步：繳費與確認</legend>
+          <div><span class="lbl">繳費方式</span>
+            <p style="margin:0"><input type="radio" name="pay" value="轉帳" checked hidden>以轉帳匯款為主。<br>請在<b>報名後 3 天內</b>完成轉帳，才算保留名額。</p><div class="acct"><div><small>郵局代號</small><b>700 中華郵政</b></div><div><small>帳號</small><b>0041029-0667795</b></div><div><small>戶名</small><b>澎湖縣皇家樂活健康運動協會許怡節</b></div><div><small>分局</small><b>苓雅郵局</b></div></div></div>
+          <div id="last5w"><label for="last5">轉帳帳號後五碼（已轉帳再填）</label><input id="last5" type="text" inputmode="numeric" maxlength="5"></div>
+          <dl class="rev" id="rev"></dl>
+        </fieldset>
+        <p class="err" id="err" aria-live="polite"></p>
+        <div class="nav2"><button type="button" class="back" id="back">上一步</button><button type="button" id="next">下一步</button><button type="submit" id="send" hidden>確認送出</button></div>
+      </form>
+      <div class="ok" id="ok" hidden><h3>報名資料已收到</h3><p id="okt"></p><p>請在 <b>3 天內</b>轉帳到下面的帳戶，轉好後可把帳號後五碼傳到協會官方 LINE。</p><div class="acct"><div><small>郵局代號</small><b>700 中華郵政</b></div><div><small>帳號</small><b>0041029-0667795</b></div><div><small>戶名</small><b>澎湖縣皇家樂活健康運動協會許怡節</b></div><div><small>分局</small><b>苓雅郵局</b></div></div><button type="button" class="cp" id="cp">複製帳號</button> <span class="hint" id="cpm"></span><p class="hint">正式上線後，資料會寫進 Google 試算表的「報名資料」分頁，繳費狀態先記為「未繳費」。</p><button type="button" id="again">再報名一位</button></div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <div class="lbl">應繳金額</div>
+      <div class="amt" id="amt">$2,000</div>
+      <dl><dt>方案</dt><dd id="sp">8 堂完整課程</dd><dt>身分</dt><dd id="sw">澎湖鄉親</dd><dt>年齡</dt><dd id="sa">未填</dd><dt>堂數</dt><dd id="sn">8 堂</dd></dl>
+      <p class="hint" style="margin-top:14px">以轉帳匯款為主，報名後 3 天內完成。<br>郵局 700｜0041029-0667795<br>戶名：澎湖縣皇家樂活健康運動協會許怡節</p>
+      
+    </aside>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>注意事項</h2>
+    <ul class="notes">
+      <li><b>報名完成</b>報名後 3 天內完成轉帳，才算保留名額。</li>
+      <li><b>請假與補課</b>澎澄場次不補課，但可以改上皇家場地的課程補課。</li>
+      <li><b>退費</b>完成報名繳費後，恕不退費。</li>
+      <li><b>名額</b>限額 35 人，額滿或 2027/1/10 截止。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>常見問題</h2>
+    <details open><summary>上課時間是什麼時候？</summary><p>每週日下午 2:30–3:30，每堂 1 小時，日期見上方課程表。2/28 適逢連假，照常上課。</p></details>
+    <details><summary>可以先體驗一堂嗎？</summary><p>可以，單堂課程體驗價 $450，會員也是同價。</p></details>
+    <details><summary>費用怎麼繳？</summary><p>以轉帳匯款為主。請在報名後 3 天內轉到郵局代號 700、帳號 0041029-0667795，戶名「澎湖縣皇家樂活健康運動協會許怡節」。</p></details>
+    <details><summary>協會會員怎麼算？</summary><p>澎湖縣皇家樂活健康運動協會會員報名 8 堂方案，再折 $200，只要 $1,800。不確定自己是不是會員，請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>。</p></details>
+    <details><summary>我沒辦法上滿六堂課程，可以選自己想要的堂數嗎？</summary><p>請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>，或打 <a href="tel:0985298897">0985-298-897</a>。</p></details>
+    <details><summary>沒辦法來上課可以補課嗎？</summary><p>澎澄場次不補課、也不退費，但可以改上皇家場地的課程補課，請先私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>安排。</p></details>
+    <details><summary>還有其他問題怎麼辦？</summary><p>請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>，或打 <a href="tel:0985298897">0985-298-897</a>。</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>主辦：澎湖縣皇家樂活健康運動協會</b><br>官方 LINE：<a style="color:#fff" href="https://lin.ee/uEbDo3z">lin.ee/uEbDo3z</a>　電話：0985-298-897</p>
+    <p>2027 健康增肌多元運動班 第五梯次</p>
+  </div>
+</footer>
+
+<script>
+{
+  // 部署 Apps Script 後，把網頁應用程式網址貼在這裡；空白時為預覽模式，不會送出資料。
+  {
+    const C2 = ['var(--violet)','var(--pink)','var(--lime)'];
+    let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+    document.getElementById('sky').innerHTML = Array.from({length:7}, (_, i) => {
+      const z = 24 + rnd() * 90;
+      return `<i style="width:${z}px;height:${z}px;left:${(rnd()*100).toFixed(1)}%;--c:${C2[i%3]};--t:${(26+rnd()*30).toFixed(1)}s;--d:-${(rnd()*50).toFixed(1)}s;--y:${(rnd()*90).toFixed(1)}%"></i>`;
+    }).join('');
+  }
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCsdJUWyEEJsNJ2gK4DHmXKgzCM3zgQXOIbxWRGfd70MPaFzA53t1GJmhw9dsnQFvsug/exec';
+  if (!SCRIPT_URL) document.getElementById('draft').hidden = false;
+  const W = ['日','一','二','三','四','五','六'];
+  const C = [
+    ['2027-01-24','彈力球核心肌群有氧訓練'],
+    ['2027-02-28','彈力帶肌耐力強化訓練','228 連假照常上課'],
+    ['2027-03-21','核心肌群訓練暨動作控制'],
+    ['2027-04-18','TABA 核心綜合肌力訓練'],
+    ['2027-05-23','平衡耐力肌力穩定訓練'],
+    ['2027-06-20','墊上肌力核心拉伸訓練']
+  ];
+  const P = {pack:{name:'8 堂完整課程','澎湖鄉親':2000,'協會會員':1800,n:8}, one:{name:'單堂體驗','澎湖鄉親':450,'協會會員':450,n:1}};
+  const md = s => { const [y,m,d] = s.split('-').map(Number); const t = new Date(y, m-1, d); return {t:`${m}/${d}`, w:W[t.getDay()]}; };
+  const $ = id => document.getElementById(id);
+  $('rows').innerHTML = C.map(([d,t,n]) => { const x = md(d); return `<li><div class="d">${x.t}<span>(${x.w})</span></div><div class="t">${t}${n ? `<small class="nt">${n}</small>` : ''}</div></li>`; }).join('')
+    + '<li class="k"><div class="d">加贈</div><div class="t">皇家場次 2 堂（額外贈送）</div></li>';
+  $('dates').innerHTML = C.map(([d,t],i) => { const x = md(d); return `<label><input type="checkbox" name="d" value="${d}" checked>${x.t}(${x.w}) ${t.slice(0,4)}…</label>`; }).join('');
+  const opt = (a, ph) => `<option value="">${ph}</option>` + a.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
+  const yrs = []; for (let y = 2020; y >= 1925; y--) yrs.push([y, `${y}（民國 ${y - 1911}）`]);
+  $('by').innerHTML = opt(yrs, '年');
+  $('bm').innerHTML = opt(Array.from({length:12}, (_, i) => [i+1, `${i+1} 月`]), '月');
+  const days = () => { const y = +$('by').value || 2000, m = +$('bm').value || 1, n = new Date(y, m, 0).getDate(), cur = $('bday').value; $('bday').innerHTML = opt(Array.from({length:n}, (_, i) => [i+1, `${i+1} 日`]), '日'); if (cur && +cur <= n) $('bday').value = cur; };
+  days();
+  const age = () => { const y = +$('by').value, m = +$('bm').value, d = +$('bday').value; if (!y || !m || !d) return null; const s = new Date(2027, 0, 24); let a = s.getFullYear() - y; if (s.getMonth() + 1 < m || (s.getMonth() + 1 === m && s.getDate() < d)) a--; return a; };
+  const f = $('f');
+  const val = n => (f.querySelector(`input[name=${n}]:checked`)||{}).value;
+  const fmt = n => '$' + n.toLocaleString('en-US');
+  const FS = [...f.querySelectorAll('fieldset')];
+  let step = 0;
+  const tel = v => v.replace(/[\s-]/g,'');
+  const sync = () => {
+    const p = P[val('plan')], who = val('who');
+    const one = val('plan') === 'one';
+    $('dates').classList.toggle('off', !one);
+    f.querySelectorAll('input[name=d]').forEach(c => { if (!one) c.checked = true; c.type = one ? 'radio' : 'checkbox'; });
+    $('dh').textContent = one ? '請選 1 堂來體驗。' : '8 堂方案已包含全部 6 堂課程，另加贈皇家場次 2 堂。';
+    $('amt').textContent = fmt(p[who]);
+    $('sp').textContent = p.name; $('sw').textContent = who; $('sn').textContent = p.n + ' 堂';
+    const a = age(); $('age').textContent = a === null ? '' : `開課時 ${a} 歲`; $('sa').textContent = a === null ? '未填' : a + ' 歲';
+    $('last5w').style.display = val('pay') === '轉帳' ? '' : 'none';
+  };
+  const check = i => {
+    if (i === 0 && val('plan') === 'one' && !val('d')) return '請選一堂想體驗的日期。';
+    if (i === 1) {
+      if (!$('name').value.trim()) return '請寫上您的姓名。';
+      if (!/^09\d{8}$/.test(tel($('phone').value))) return '手機號碼要 10 個數字，09 開頭，例如 0912345678。';
+      if (!val('sex')) return '請選男或女。';
+      if (age() === null) return '生日的年、月、日都要選喔。';
+    }
+    if (i === 2) {
+      if (!$('ename').value.trim()) return '請寫上緊急聯絡人的姓名。';
+      if (!$('erel').value) return '請選緊急聯絡人跟您的關係。';
+      if (!/^0\d{8,9}$/.test(tel($('ephone').value))) return '緊急聯絡人電話好像少了幾碼，請再看一下。';
+    }
+    if (i === 3 && !['h1','h2','h3'].every(k => $(k).checked)) return '三項健康聲明都要打勾，才能報名。';
+    if (i === 4 && $('last5').value && !/^\d{5}$/.test($('last5').value)) return '轉帳後五碼是 5 個數字。還沒轉帳可以先空著。';
+    return '';
+  };
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const review = () => {
+    const d = val('plan') === 'one' ? md(val('d')).t : '全部 6 堂＋加贈 2 堂';
+    const R = [['方案', P[val('plan')].name], ['日期', d], ['身分', val('who')], ['應繳', $('amt').textContent], ['姓名', $('name').value.trim()], ['手機', tel($('phone').value)], ['性別', val('sex')], ['年齡', age() + ' 歲'], ['緊急聯絡人', `${$('ename').value.trim()}（${$('erel').value}）${tel($('ephone').value)}`]];
+    $('rev').innerHTML = R.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  };
+  const show = i => {
+    step = i;
+    FS.forEach((x, j) => x.hidden = j !== i);
+    [...$('steps').children].forEach((li, j) => { li.className = j === i ? 'on' : j < i ? 'ok' : ''; });
+    $('back').hidden = i === 0; $('next').hidden = i === FS.length - 1; $('send').hidden = i !== FS.length - 1;
+    if (i === FS.length - 1) review();
+    $('err').textContent = '';
+  };
+  const go = d => {
+    if (d > 0) { const m = check(step); $('err').textContent = m; if (m) return; }
+    show(step + d); $('f').scrollIntoView({block:'start'});
+  };
+  $('next').addEventListener('click', () => go(1));
+  $('back').addEventListener('click', () => go(-1));
+  f.addEventListener('change', e => { if (e.target.id === 'by' || e.target.id === 'bm') days(); if (e.target.name === 'plan' && e.target.value === 'one') f.querySelectorAll('input[name=d]').forEach(c => c.checked = false); sync(); });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    for (let i = 0; i < FS.length; i++) { const m = check(i); if (m) { show(i); $('err').textContent = m; return; } }
+    const done = () => { $('okt').textContent = `${$('name').value.trim()} 您好，已收到「${P[val('plan')].name}」的報名，應繳 ${$('amt').textContent}。`; f.hidden = true; $('ok').hidden = false; };
+    if (!SCRIPT_URL) { done(); return; }
+    const pad = n => String(n).padStart(2, '0');
+    const q = {action:'submit', name:$('name').value.trim(), phone:tel($('phone').value), line:$('line').value.trim(), sex:val('sex'),
+      birth:`${$('by').value}-${pad($('bm').value)}-${pad($('bday').value)}`, who:val('who'), plan:val('plan') === 'one' ? '單堂體驗' : '8堂完整課程',
+      date:val('plan') === 'one' ? val('d') : '', last5:$('last5').value.trim(), memo:$('memo').value.trim(),
+      ename:$('ename').value.trim(), erel:$('erel').value, ephone:tel($('ephone').value), health:'已同意'};
+    const btn = $('send'); btn.disabled = true; btn.textContent = '送出中…';
+    const cb = 'cb' + Date.now(), sc = document.createElement('script');
+    const fail = m => { btn.disabled = false; btn.textContent = '確認送出'; $('err').textContent = m || '網路好像不太穩，請再按一次「確認送出」。'; };
+    const timer = setTimeout(() => { delete window[cb]; sc.remove(); fail(); }, 20000);
+    window[cb] = r => { clearTimeout(timer); delete window[cb]; sc.remove(); btn.disabled = false; btn.textContent = '確認送出';
+      if (r && r.status === 'ok') done(); else fail(r && r.message); };
+    sc.onerror = () => { clearTimeout(timer); delete window[cb]; fail(); };
+    sc.src = SCRIPT_URL + '?' + new URLSearchParams({...q, callback:cb});
+    document.body.appendChild(sc);
+  });
+  $('cp').addEventListener('click', () => { navigator.clipboard.writeText('00410290667795').then(() => $('cpm').textContent = '已複製', () => $('cpm').textContent = '請長按帳號手動複製'); });
+  $('again').addEventListener('click', () => { f.reset(); days(); sync(); show(0); f.hidden = false; $('ok').hidden = true; });
+  sync(); show(0);
+}
+</script>
+</body>
+</html>
