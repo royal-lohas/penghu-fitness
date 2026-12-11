@@ -154,6 +154,7 @@ footer p{margin:0}
 @media(prefers-reduced-motion:no-preference){.art .r{stroke-dasharray:900;stroke-dashoffset:900;animation:run 1.6s ease-out forwards}.art .r2{animation-delay:.2s}.art .r3{animation-delay:.4s}@keyframes run{to{stroke-dashoffset:0}}}
 html{background:var(--bg)}
 body{background:transparent}
+#price a{color:var(--lime);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -223,7 +224,7 @@ body{background:transparent}
       <div class="big">NT$2,000<small>／共 8 堂</small></div>
       <p>平均每堂 250 元</p>
       <ul>
-        <li>澎澄場次 6 堂＋加贈皇家場次 2 堂</li>
+        <li>澎澄場次 6 堂＋加贈皇家場次 2 堂<br><small>皇家場次時間：每週三晚上 7:30–8:30、每週日下午 2:30–3:30，請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>詢問並預約。</small></li>
         <li>澎澄場次每堂均附介丘咖啡特調增肌飲品乙杯</li>
         <li>加贈內容價值 $2,000</li>
       </ul>
@@ -303,6 +304,7 @@ body{background:transparent}
   <div class="wrap">
     <h2>常見問題</h2>
     <details open><summary>上課時間是什麼時候？</summary><p>每週日下午 2:30–3:30，每堂 1 小時，日期見上方課程表。</p></details>
+    <details><summary>加贈的皇家場次 2 堂怎麼上？</summary><p>皇家場次課程時間：每週三晚上 7:30–8:30，以及每週日下午 2:30–3:30。請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>詢問，選擇課程並預約。</p></details>
     <details><summary>可以先體驗一堂嗎？</summary><p>可以，單堂課程體驗價 $450，會員也是同價。</p></details>
     <details><summary>費用怎麼繳？</summary><p>以轉帳匯款為主。請在報名後 3 天內轉到郵局代號 700、帳號 0041029-0667795，戶名「澎湖縣皇家樂活健康運動協會許怡節」。<b>轉帳繳款後，請務必加入<a href="https://lin.ee/uEbDo3z">協會官方 LINE</a>，上傳繳費資訊或轉帳後五碼</b>，方便工作人員作業。</p></details>
     <details><summary>協會會員怎麼算？</summary><p>澎湖縣皇家樂活健康運動協會會員報名 8 堂方案，再折 $200，只要 $1,800。不確定自己是不是會員，請私訊<a href="https://lin.ee/uEbDo3z">官方 LINE</a>。</p></details>
@@ -345,7 +347,7 @@ body{background:transparent}
   const md = s => { const [y,m,d] = s.split('-').map(Number); const t = new Date(y, m-1, d); return {t:`${m}/${d}`, w:W[t.getDay()]}; };
   const $ = id => document.getElementById(id);
   $('rows').innerHTML = C.map(([d,t,n]) => { const x = md(d); return `<li><div class="d">${x.t}<span>(${x.w})</span></div><div class="t">${t}${n ? `<small class="nt">${n}</small>` : ''}</div></li>`; }).join('')
-    + '<li class="k"><div class="d">加贈</div><div class="t">皇家場次 2 堂（額外贈送）</div></li>';
+    + '<li class="k"><div class="d">加贈</div><div class="t">皇家場次 2 堂（額外贈送）<small class="nt">每週三晚上 7:30–8:30、每週日下午 2:30–3:30，請私訊官方 LINE 詢問並預約</small></div></li>';
   $('dates').innerHTML = C.map(([d,t],i) => { const x = md(d); return `<label><input type="checkbox" name="d" value="${d}" checked>${x.t}(${x.w}) ${t.slice(0,4)}…</label>`; }).join('');
   const opt = (a, ph) => `<option value="">${ph}</option>` + a.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
   const yrs = []; for (let y = 2020; y >= 1925; y--) yrs.push([y, `${y}（民國 ${y - 1911}）`]);
