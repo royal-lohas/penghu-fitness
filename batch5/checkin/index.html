@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>課程簽到｜澎湖肌力動起來 第五梯次</title>
+<link rel="icon" type="image/png" href="../favicon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#5B2EF0;--pink:#F26BD9;--lime:#DCF24B;--ink:#1d1b22;--sub:#55515e;--line:#d9d4ea;--ok:#127a3e;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:19px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+ background:radial-gradient(70vmax 50vmax at 100% 0%,#F26BD922,transparent 70%),radial-gradient(70vmax 50vmax at 0% 100%,#DCF24B55,transparent 70%),#fff}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:64px;height:64px;object-fit:contain;mix-blend-mode:multiply}
+header b{display:block;font-size:17px;line-height:1.3}
+header small{color:var(--sub);font-size:15px}
+h1{font-size:40px;font-weight:900;color:var(--violet);margin:22px 0 6px;letter-spacing:-.01em}
+#st{font-size:20px;font-weight:700;padding:12px 16px;border-radius:14px;background:#f6f3ff;border:2px solid var(--line);margin:0 0 18px}
+#st.open{background:var(--lime);border-color:var(--lime)}
+label{display:block;font-weight:700;font-size:20px;margin-bottom:8px}
+input{width:100%;font:inherit;font-size:30px;letter-spacing:.06em;padding:14px 16px;border:3px solid var(--violet);border-radius:14px;text-align:center}
+input:focus{outline:4px solid var(--lime)}
+button{width:100%;font:inherit;font-size:26px;font-weight:900;color:#fff;background:var(--violet);border:0;border-radius:999px;padding:16px;margin-top:16px;box-shadow:0 0 0 5px var(--lime);cursor:pointer}
+button:disabled{opacity:.55}
+button.alt{background:#fff;color:var(--violet);border:3px solid var(--violet);box-shadow:none;font-size:22px;padding:12px}
+#msg{min-height:1.6em;margin-top:16px;font-size:20px;font-weight:700;color:var(--bad)}
+#pickbox{margin-top:20px}#pick{display:grid;gap:12px;margin-top:8px}
+.done{text-align:center;padding:26px 16px;border-radius:20px;background:#e8f7ee;border:3px solid var(--ok)}
+.done .big{font-size:84px;line-height:1;color:var(--ok)}
+.done h2{font-size:34px;margin:8px 0 4px}
+.done p{margin:6px 0;font-size:21px}
+.done .n{font-size:26px;font-weight:900;color:var(--violet)}
+.tip{margin-top:26px;font-size:16px;color:var(--sub);border-top:2px dashed var(--line);padding-top:14px}
+.tip a{color:var(--violet);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <header><img src="../apple-touch-icon.png" alt="澎湖縣皇家樂活健康運動協會"><div><b>澎湖肌力動起來 第五梯次</b><small>澎湖縣皇家樂活健康運動協會</small></div></header>
+ <h1>課程簽到</h1>
+ <p id="st">正在確認今天的課程…</p>
+
+ <form id="f" autocomplete="on">
+  <label for="phone">請輸入報名時填的手機號碼</label>
+  <input id="phone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0912345678" required>
+  <button id="go" type="submit">簽到</button>
+ </form>
+
+ <section id="pickbox" hidden>
+  <label>這支電話報名了不只一位，請點選您自己：</label>
+  <div id="pick"></div>
+ </section>
+
+ <p id="msg" role="alert"></p>
+
+ <section id="ok" class="done" hidden>
+  <div class="big">✓</div>
+  <h2 id="okn"></h2>
+  <p id="okd"></p>
+  <p class="n" id="okc"></p>
+  <button class="alt" id="next" type="button">換下一位簽到</button>
+ </section>
+
+ <p class="tip">簽到只在上課當天開放。忘了簽到、手機號碼查不到，請找現場工作人員。<br>課程訊息與異動都以<a href="https://lin.ee/uEbDo3z">協會官方 LINE</a>公告，還沒加入的請務必加入。</p>
+</main>
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCsdJUWyEEJsNJ2gK4DHmXKgzCM3zgQXOIbxWRGfd70MPaFzA53t1GJmhw9dsnQFvsug/exec';
+const $ = id => document.getElementById(id);
+const tel = v => v.replace(/\D/g, '');
+function api(q) {
+  return new Promise((ok, no) => {
+    const cb = 'ck' + Date.now() + Math.floor(Math.random() * 1e4), sc = document.createElement('script');
+    const end = () => { clearTimeout(t); delete window[cb]; sc.remove(); };
+    const t = setTimeout(() => { end(); no(); }, 20000);
+    window[cb] = r => { end(); ok(r); };
+    sc.onerror = () => { end(); no(); };
+    sc.src = SCRIPT_URL + '?' + new URLSearchParams({...q, callback: cb});
+    document.body.appendChild(sc);
+  });
+}
+function status() {
+  api({action: 'cstatus'}).then(r => {
+    if (r.status === 'open') { $('st').textContent = '今天 ' + r.date + ' 第 ' + r.no + ' 堂，簽到開放到 ' + r.close; $('st').className = 'open'; }
+    else { $('st').textContent = r.message || '目前不是簽到時間。'; $('st').className = ''; }
+  }, () => { $('st').textContent = '網路不太穩，仍可以直接輸入電話簽到。'; });
+}
+function send(who) {
+  const phone = tel($('phone').value);
+  $('msg').textContent = '';
+  if (!/^09\d{8}$/.test(phone)) { $('msg').textContent = '手機號碼要 10 碼、09 開頭，請再看一下。'; return; }
+  const btn = $('go'); btn.disabled = true; btn.textContent = '簽到中…';
+  const q = {action: 'checkin', phone};
+  if (who !== undefined) q.who = who;
+  api(q).then(r => {
+    btn.disabled = false; btn.textContent = '簽到';
+    if (r.status === 'pick') {
+      $('pick').innerHTML = '';
+      r.names.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'alt'; b.textContent = n; b.onclick = () => send(i); $('pick').appendChild(b); });
+      $('pickbox').hidden = false; return;
+    }
+    $('pickbox').hidden = true;
+    if (r.status === 'ok' || r.status === 'already') {
+      try { localStorage.setItem('ckphone', phone); } catch (e) {}
+      $('okn').textContent = r.name + ' 簽到' + (r.status === 'ok' ? '成功' : '過了') + '！';
+      $('okd').textContent = r.status === 'ok' ? r.date + ' 第 ' + r.no + ' 堂，祝您運動愉快' : r.date + ' 已經簽到，不用再簽一次';
+      $('okc').textContent = '已出席 ' + r.count + ' 堂（共購買 ' + r.total + ' 堂）';
+      $('f').hidden = true; $('ok').hidden = false;
+    } else $('msg').textContent = r.message || '簽到沒有成功，請找現場工作人員。';
+  }, () => { btn.disabled = false; btn.textContent = '簽到'; $('msg').textContent = '網路好像不太穩，請再按一次「簽到」。'; });
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); send(); });
+$('next').addEventListener('click', () => { $('phone').value = ''; $('ok').hidden = true; $('f').hidden = false; $('msg').textContent = ''; try { localStorage.removeItem('ckphone'); } catch (e) {} $('phone').focus(); });
+try { const p = localStorage.getItem('ckphone'); if (p) $('phone').value = p; } catch (e) {}
+status();
+</script>
+</body>
+</html>
